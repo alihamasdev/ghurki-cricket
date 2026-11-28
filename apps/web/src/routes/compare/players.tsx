@@ -91,27 +91,15 @@ function PlayerCompareRoute() {
 	}
 
 	if (status === "pending") {
-		return <DataTableLoader className="h-85" />;
+		return <DataTableLoader className="h-93" />;
 	}
 
 	if (status === "error") {
-		return <DataTableError error={error.message} className="h-85" />;
+		return <DataTableError error={error.message} className="h-full" />;
 	}
 
 	if (!data || !data.player1 || !data.player2) {
-		return (
-			<ImageCapture width={40}>
-				<div className="overflow-hidden rounded-md border">
-					<Table>
-						<TableBody>
-							<TableRow>
-								<TableCell className="h-50 text-center first:text-center">No results found</TableCell>
-							</TableRow>
-						</TableBody>
-					</Table>
-				</div>
-			</ImageCapture>
-		);
+		return null;
 	}
 
 	const p1Bat = data.p1BattingVsP2Bowling;
@@ -120,7 +108,7 @@ function PlayerCompareRoute() {
 	const rows = [
 		{ label: "Runs Scored", val1: p1Bat.runs, val2: p2Bat.runs },
 		{ label: "Balls Faced", val1: p1Bat.balls, val2: p2Bat.balls },
-		{ label: "Strike Rate", val1: p1Bat.balls ? p1Bat.strikeRate : "0.00", val2: p2Bat.balls ? p2Bat.strikeRate : "0.00" },
+		{ label: "Strike Rate", val1: p1Bat.balls ? p1Bat.strikeRate : 0, val2: p2Bat.balls ? p2Bat.strikeRate : 0 },
 		{
 			label: "Batting Average",
 			val1: p1Bat.average !== null ? p1Bat.average : p1Bat.runs > 0 ? p1Bat.runs : "0",
@@ -128,8 +116,9 @@ function PlayerCompareRoute() {
 		},
 		{ label: "Fours Hit", val1: p1Bat.fours, val2: p2Bat.fours },
 		{ label: "Sixes Hit", val1: p1Bat.sixes, val2: p2Bat.sixes },
+		{ label: "Boundary %", val1: `${p1Bat.boundaryPercentage}%`, val2: `${p2Bat.boundaryPercentage}%` },
 		{ label: "Dot Balls Faced", val1: p1Bat.dots, val2: p2Bat.dots },
-		{ label: "Dot Percentage", val1: `${p1Bat.dotPercentage}%`, val2: `${p2Bat.dotPercentage}%` },
+		{ label: "Dot Balls %", val1: `${p1Bat.dotPercentage}%`, val2: `${p2Bat.dotPercentage}%` },
 		{ label: "Times Dismissed", val1: p1Bat.wickets, val2: p2Bat.wickets },
 	];
 

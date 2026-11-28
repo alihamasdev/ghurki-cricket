@@ -135,3 +135,23 @@ export type TimelineData = {
 	players: string[];
 	frames: TimelineFrame[];
 };
+
+export type ComparePlayersStats = {
+	runs: number;
+	balls: number;
+	dots: number;
+	fours: number;
+	sixes: number;
+	wickets: number;
+	strikeRate: number;
+	average: number | null;
+	dotPercentage: number;
+	boundaryPercentage: number;
+};
+
+export type ComparePlayersData = {
+	player1: { name: string };
+	player2: { name: string };
+	p1BattingVsP2Bowling: ComparePlayersStats;
+	p2BattingVsP1Bowling: ComparePlayersStats;
+};

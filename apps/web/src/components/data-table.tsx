@@ -132,12 +132,12 @@ export function DataTable<TData extends RowData, TValue = unknown>({
 }
 
 export function DataTableLoader({ className, ...props }: React.ComponentProps<typeof Skeleton>) {
-	return <Skeleton className={cn("h-93", className)} {...props} />;
+	return <Skeleton className={cn("h-113", className)} {...props} />;
 }
 
 export function DataTableError({ error, className, ...props }: { error?: string } & React.ComponentProps<typeof Empty>) {
 	return (
-		<Empty className={cn("h-93", className)} {...props}>
+		<Empty className={cn("h-113", className)} {...props}>
 			<EmptyContent>
 				<EmptyMedia variant="icon">
 					<AlertTriangleIcon />

@@ -46,11 +46,11 @@ function TeamCompareRoute() {
 	const { data, status, error } = useQuery(trpc.teams.compare.queryOptions({ overs, rivalry, date }));
 
 	if (status === "pending") {
-		return <DataTableLoader />;
+		return <DataTableLoader className="h-93" />;
 	}
 
 	if (status === "error") {
-		return <DataTableError error={error.message} />;
+		return <DataTableError error={error.message} className="h-full" />;
 	}
 
 	if (!data || data.length < 2) {
