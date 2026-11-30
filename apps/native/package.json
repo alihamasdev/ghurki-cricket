@@ -46,7 +46,7 @@
 	},
 	"devDependencies": {
 		"@ghurki-cricket/config": "workspace:*",
-		"@types/react": "^19.3.0",
+		"@types/react": "catalog:",
 		"tailwindcss": "catalog:",
 		"typescript": "catalog:"
 	}

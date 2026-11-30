@@ -54,7 +54,7 @@ Built as an integrated monorepo using **Turborepo** and **Bun**, the workspace s
   - **Fielding & Attendance**: Catches, run-outs, and participation history across sessions.
 - **Rivalry & Duel Records**: Track head-to-head records between individual batters and bowlers over time.
 - **Cross-Platform Access**:
-  - **Web Application**: Fast Single Page Application (SPA) with TanStack Router, TanStack Table, Recharts, and shadcn/ui.
+  - **Web Application**: Fast Single Page Application (SPA) with TanStack Router, TanStack Table, Remotion, and shadcn/ui.
   - **Mobile Application**: Native iOS and Android application built with React Native 0.88, Expo SDK 58, and Expo Router.
 - **End-to-End Type Safety**: Shared tRPC router contracts and Zod runtime schema validation prevent client-server contract mismatches.
 - **Asset Pipeline**: Automatic image optimization and WebP conversion for player profile photos and avatars stored via Supabase Storage.
@@ -67,7 +67,7 @@ Built as an integrated monorepo using **Turborepo** and **Bun**, the workspace s
 | Layer                | Technologies                                                                                                                                                                                                                   |
 | :------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Monorepo & Build** | [Turborepo](https://turbo.build/), [Bun](https://bun.sh/) Workspaces, [Oxlint](https://oxc.rs/) & [Oxfmt](https://github.com/oxc-project/oxc)                                                                                  |
-| **Web Frontend**     | [React 19](https://react.dev/), [Vite](https://vite.dev/), [TanStack Router](https://tanstack.com/router), [Tailwind CSS v4](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/), [Recharts](https://recharts.org/) |
+| **Web Frontend**     | [React 19](https://react.dev/), [Vite](https://vite.dev/), [TanStack Router](https://tanstack.com/router), [Tailwind CSS v4](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/), [Remotion](https://remotion.dev/) |
 | **Mobile App**       | [React Native](https://reactnative.dev/), [Expo SDK 58](https://expo.dev/), [Expo Router](https://docs.expo.dev/router/introduction/), [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)          |
 | **API Server**       | [Express 5](https://expressjs.com/), [tRPC v11](https://trpc.io/), [Helmet](https://helmetjs.github.io/), [CORS](https://github.com/expressjs/cors)                                                                            |
 | **Database & Cache** | [PostgreSQL](https://www.postgresql.org/), [Prisma ORM](https://www.prisma.io/), [Supabase Storage](https://supabase.com/storage)                                                                                              |
