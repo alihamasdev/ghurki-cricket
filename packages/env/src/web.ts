@@ -9,6 +9,8 @@ export const env = createEnv({
 	clientPrefix: "VITE_",
 	client: {
 		VITE_SERVER_URL: serverUrlSchema,
+		VITE_SUPABASE_URL: z.url().transform((val) => val.replace(/\/+$/, "")),
+		VITE_SUPABASE_KEY: z.string().min(1),
 	},
 	runtimeEnv: import.meta.env,
 	emptyStringAsUndefined: true,

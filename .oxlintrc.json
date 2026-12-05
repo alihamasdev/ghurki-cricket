@@ -49,5 +49,63 @@
 			"version": "19.3.1",
 			"linkComponents": [{ "name": "Link", "attributes": ["to", "href"] }]
 		}
-	}
+	},
+	"overrides": [
+		{
+			"files": ["apps/web/**"],
+			"rules": {
+				"no-restricted-imports": [
+					"error",
+					{
+						"paths": [
+							{ "name": "@ghurki-cricket/env/server", "message": "Server env cannot be imported in apps/web." },
+							{ "name": "@ghurki-cricket/env/native", "message": "Native env cannot be imported in apps/web." }
+						]
+					}
+				]
+			}
+		},
+		{
+			"files": ["apps/native/**"],
+			"rules": {
+				"no-restricted-imports": [
+					"error",
+					{
+						"paths": [
+							{ "name": "@ghurki-cricket/env/server", "message": "Server env cannot be imported in apps/native." },
+							{ "name": "@ghurki-cricket/env/web", "message": "Web env cannot be imported in apps/native." }
+						]
+					}
+				]
+			}
+		},
+		{
+			"files": ["apps/server/**"],
+			"rules": {
+				"no-restricted-imports": [
+					"error",
+					{
+						"paths": [
+							{ "name": "@ghurki-cricket/env/web", "message": "Web env cannot be imported in apps/server." },
+							{ "name": "@ghurki-cricket/env/native", "message": "Native env cannot be imported in apps/server." }
+						]
+					}
+				]
+			}
+		},
+		{
+			"files": ["packages/api/**", "packages/db/**"],
+			"rules": {
+				"no-restricted-imports": [
+					"error",
+					{
+						"paths": [
+							{ "name": "@ghurki-cricket/env/web", "message": "Web env cannot be imported in server-side packages." },
+							{ "name": "@ghurki-cricket/env/native", "message": "Native env cannot be imported in server-side packages." }
+						]
+					}
+				]
+			}
+		}
+	]
 }

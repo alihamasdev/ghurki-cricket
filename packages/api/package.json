@@ -28,6 +28,7 @@
 	"dependencies": {
 		"@ghurki-cricket/db": "workspace:*",
 		"@ghurki-cricket/env": "workspace:*",
+		"@supabase/supabase-js": "catalog:",
 		"@trpc/client": "catalog:",
 		"@trpc/server": "catalog:",
 		"dotenv": "catalog:",

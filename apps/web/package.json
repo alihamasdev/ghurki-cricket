@@ -18,6 +18,7 @@
 		"@ghurki-cricket/env": "workspace:*",
 		"@remotion/player": "^4.0.547",
 		"@shadcn/react": "^0.3.1",
+		"@supabase/supabase-js": "catalog:",
 		"@tailwindcss/vite": "^4.3.5",
 		"@tanstack/react-query": "catalog:",
 		"@tanstack/react-router": "^1.170.46",

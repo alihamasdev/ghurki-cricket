@@ -4,6 +4,8 @@ import { QueryCache, QueryClient } from "@tanstack/react-query";
 import { createTRPCClient, httpBatchStreamLink } from "@trpc/client";
 import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
 
+import { getAccessToken } from "@/lib/auth";
+
 function getServerUrl(url: string) {
 	// SAFETY: globalThis may carry Node.js process environment variables during SSR or prerendering.
 	const processEnv = (
@@ -58,6 +60,11 @@ export const trpcClient = createTRPCClient<AppRouter>({
 	links: [
 		httpBatchStreamLink({
 			url: `${getServerUrl(env.VITE_SERVER_URL)}/trpc`,
+			headers: async () => {
+				const token = await getAccessToken();
+
+				return token ? { Authorization: `Bearer ${token}` } : {};
+			},
 		}),
 	],
 });

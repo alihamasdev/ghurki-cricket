@@ -5,9 +5,13 @@ export const env = createEnv({
 	clientPrefix: "EXPO_PUBLIC_",
 	client: {
 		EXPO_PUBLIC_SERVER_URL: z.url(),
+		EXPO_PUBLIC_SUPABASE_URL: z.url().transform((val) => val.replace(/\/+$/, "")),
+		EXPO_PUBLIC_SUPABASE_KEY: z.string().min(1),
 	},
 	runtimeEnv: {
 		EXPO_PUBLIC_SERVER_URL: process.env.EXPO_PUBLIC_SERVER_URL,
+		EXPO_PUBLIC_SUPABASE_URL: process.env.EXPO_PUBLIC_SUPABASE_URL,
+		EXPO_PUBLIC_SUPABASE_KEY: process.env.EXPO_PUBLIC_SUPABASE_KEY,
 	},
 	emptyStringAsUndefined: true,
 });

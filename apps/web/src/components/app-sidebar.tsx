@@ -1,4 +1,12 @@
-import { comparePlayerSchema, compareTeamSchema, groupSchema, matchSchema, overSchema, statSchema } from "@ghurki-cricket/api/schema";
+import {
+	comparePlayerSchema,
+	compareTeamSchema,
+	expenseSchema,
+	groupSchema,
+	matchSchema,
+	overSchema,
+	statSchema,
+} from "@ghurki-cricket/api/schema";
 import { Link, type LinkOptions, useLocation, useSearch } from "@tanstack/react-router";
 import { type ZodType } from "zod";
 
@@ -49,7 +57,7 @@ export const sidebarList: SidebarList = [
 			{ name: "Matches", href: "/matches", icon: MatchesIcon, search: matchSchema },
 			{ name: "Teams", href: "/teams", icon: TeamsIcon },
 			{ name: "Players", href: "/players", icon: PlayersIcon, search: groupSchema },
-			{ name: "Expense", href: "/expense", icon: WalletIcon },
+			{ name: "Expense", href: "/expense", icon: WalletIcon, search: expenseSchema },
 		],
 	},
 	{

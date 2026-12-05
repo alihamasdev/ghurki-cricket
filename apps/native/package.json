@@ -16,6 +16,7 @@
 		"@expo/vector-icons": "^15.1.1",
 		"@ghurki-cricket/api": "workspace:*",
 		"@ghurki-cricket/env": "workspace:*",
+		"@supabase/supabase-js": "catalog:",
 		"@tanstack/react-query": "catalog:",
 		"@tanstack/react-table": "catalog:",
 		"@trpc/client": "catalog:",

@@ -37,6 +37,7 @@
         "@expo/vector-icons": "^15.1.1",
         "@ghurki-cricket/api": "workspace:*",
         "@ghurki-cricket/env": "workspace:*",
+        "@supabase/supabase-js": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/react-table": "catalog:",
         "@trpc/client": "catalog:",
@@ -113,6 +114,7 @@
         "@ghurki-cricket/env": "workspace:*",
         "@remotion/player": "^4.0.547",
         "@shadcn/react": "^0.3.1",
+        "@supabase/supabase-js": "catalog:",
         "@tailwindcss/vite": "^4.3.5",
         "@tanstack/react-query": "catalog:",
         "@tanstack/react-router": "^1.170.46",
@@ -151,6 +153,7 @@
       "dependencies": {
         "@ghurki-cricket/db": "workspace:*",
         "@ghurki-cricket/env": "workspace:*",
+        "@supabase/supabase-js": "catalog:",
         "@trpc/client": "catalog:",
         "@trpc/server": "catalog:",
         "dotenv": "catalog:",
@@ -199,6 +202,7 @@
     },
   },
   "catalog": {
+    "@supabase/supabase-js": "^2.119.2",
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-table": "^9.3.1",
     "@trpc/client": "^11.32.2",

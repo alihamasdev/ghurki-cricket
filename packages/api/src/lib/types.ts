@@ -155,3 +155,15 @@ export type ComparePlayersData = {
 	p1BattingVsP2Bowling: ComparePlayersStats;
 	p2BattingVsP1Bowling: ComparePlayersStats;
 };
+
+export type UserRole = "admin" | "user";
+
+export type OAuthProvider = "github" | "google";
+
+export type AuthUser = {
+	id: string;
+	email: string | null;
+	name: string | null;
+	avatar: string | null;
+	role: UserRole;
+};
