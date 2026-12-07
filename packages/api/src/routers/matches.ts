@@ -41,6 +41,7 @@ export const matchesRouter = router({
 
 		const formattedMatches = matches.map((match) => ({
 			id: match.id,
+			title: match.title,
 			potm: match.potmId,
 			date: formatDate(match.dateId, "short"),
 			result: `${match.winnerId} won by ${match.winBy}`,

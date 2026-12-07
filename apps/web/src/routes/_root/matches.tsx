@@ -1,12 +1,13 @@
 import { matchSchema } from "@ghurki-cricket/api/schema";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { Fragment } from "react";
 
 import { DateFilter } from "@/components/filters/date-filter";
 import { OversFilter } from "@/components/filters/overs-filter";
 import { PageError, PageLayout } from "@/components/page-layout";
 import { Button } from "@/components/ui/button";
-import { Item, ItemContent, ItemDescription, ItemFooter, ItemTitle } from "@/components/ui/item";
+import { Item, ItemContent, ItemDescription, ItemFooter, ItemTitle, ItemHeader } from "@/components/ui/item";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { seo } from "@/lib/seo";
@@ -92,16 +93,29 @@ function HomeRoute() {
 						<div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
 							{matches.map((match) => (
 								<Item key={match.id} size="sm" className="items-start">
+									<ItemHeader>
+										<ItemDescription>
+											{match.title.includes("final") ? `${match.title.replace(" (final)", "")} | Final` : match.title}
+										</ItemDescription>
+									</ItemHeader>
 									<ItemContent>
-										{match.innings.map((inning) => (
-											<div key={inning.id} className="flex items-center justify-between gap-3">
-												<ItemTitle>{inning.team}</ItemTitle>
-												<ItemDescription>{inning.score}</ItemDescription>
+										{groupInningsByTeam(match.innings).map((entry) => (
+											<div key={entry.team} className="flex items-center justify-between gap-3">
+												<ItemTitle>{entry.team}</ItemTitle>
+												<ItemDescription>
+													{entry.scores.map((score, idx) => (
+														<Fragment key={idx}>
+															{idx > 0 && <span className="px-2 text-muted-foreground/60">&amp;</span>}
+															<span>{score}</span>
+														</Fragment>
+													))}
+												</ItemDescription>
 											</div>
 										))}
 									</ItemContent>
 									<ItemFooter>
 										<ItemDescription>{match.result}</ItemDescription>
+										{match.potm && <ItemDescription>POTM: {match.potm}</ItemDescription>}
 									</ItemFooter>
 								</Item>
 							))}
@@ -120,4 +134,20 @@ function HomeRoute() {
 			)}
 		</>
 	);
+}
+
+function groupInningsByTeam(innings: { id: number; team: string; score: string }[]) {
+	const grouped: { team: string; scores: string[] }[] = [];
+
+	for (const inning of innings) {
+		const existing = grouped.find((entry) => entry.team === inning.team);
+
+		if (existing) {
+			existing.scores.push(inning.score);
+		} else {
+			grouped.push({ team: inning.team, scores: [inning.score] });
+		}
+	}
+
+	return grouped;
 }
