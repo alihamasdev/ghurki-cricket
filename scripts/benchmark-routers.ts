@@ -5,7 +5,7 @@ dotenv.config({ path: "apps/server/.env" });
 import { appRouter } from "../packages/api/src/routers/index";
 
 async function main() {
-	const caller = appRouter.createCaller({ auth: null, session: null });
+	const caller = appRouter.createCaller({ user: null });
 
 	const filterVariants = [
 		{ name: "Unfiltered / default", filter: {} },

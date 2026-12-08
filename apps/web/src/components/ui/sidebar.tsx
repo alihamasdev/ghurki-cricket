@@ -1,5 +1,6 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { PanelLeftIcon } from "lucide-react";
 import { createContext, use, useEffect, useState, useCallback, useMemo } from "react";
@@ -13,8 +14,20 @@ const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 const SIDEBAR_WIDTH = "18rem";
 const SIDEBAR_WIDTH_MOBILE = "18rem";
-const SIDEBAR_WIDTH_ICON = "46px";
+const SIDEBAR_WIDTH_ICON = "3rem";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
+
+const sidebarGapCollapsedVariants = {
+	sidebar: "group-data-[collapsible=icon]:w-(--sidebar-width-icon)",
+	floating: "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(2))+1px)]",
+	inset: "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]",
+} as const;
+
+const sidebarContainerVariants = {
+	sidebar: "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l",
+	floating: "p-2 pr-px! group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(2))+1px)]",
+	inset: "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]",
+} as const;
 
 type SidebarContextProps = {
 	state: "expanded" | "collapsed";
@@ -192,9 +205,7 @@ export function Sidebar({
 					"relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear",
 					"group-data-[collapsible=offcanvas]:w-0",
 					"group-data-[side=right]:rotate-180",
-					variant === "floating" || variant === "inset"
-						? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]"
-						: "group-data-[collapsible=icon]:w-(--sidebar-width-icon)",
+					sidebarGapCollapsedVariants[variant],
 				)}
 			/>
 			<div
@@ -203,10 +214,7 @@ export function Sidebar({
 				className={cn(
 					"fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:-left-(--sidebar-width) data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:-right-(--sidebar-width) md:flex",
 					// Adjust the padding for floating and inset variants.
-					variant === "floating" ? "pr-px!" : "",
-					variant === "floating" || variant === "inset"
-						? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
-						: "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l",
+					sidebarContainerVariants[variant],
 					className,
 				)}
 				{...props}
@@ -339,9 +347,41 @@ export function SidebarMenuItem({ className, ...props }: React.ComponentProps<"l
 	return <li data-slot="sidebar-menu-item" data-sidebar="menu-item" className={cn("group/menu-item relative", className)} {...props} />;
 }
 
+const sidebarMenuButtonVariants = cva(
+	[
+		"peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden squircle fill-sidebar-foreground p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
+		"active:bg-sidebar-accent active:text-sidebar-accent-foreground",
+		"data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:hover:bg-sidebar-accent",
+		"hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground",
+		"data-open:hover:bg-sidebar-accent/50 data-open:hover:text-sidebar-accent-foreground",
+		"disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
+		"focus-visible:ring-2",
+		"[&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+	],
+	{
+		variants: {
+			variant: {
+				default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+				secondary: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+			},
+			size: {
+				default: "h-8 text-sm",
+				sm: "h-7 text-xs",
+				lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
+			},
+		},
+		defaultVariants: {
+			variant: "default",
+			size: "default",
+		},
+	},
+);
+
 export function SidebarMenuButton({
 	render,
 	isActive = false,
+	variant = "default",
+	size = "default",
 	tooltip,
 	className,
 	...props
@@ -349,24 +389,11 @@ export function SidebarMenuButton({
 	React.ComponentProps<"button"> & {
 		isActive?: boolean;
 		tooltip?: string | React.ComponentProps<typeof TooltipContent>;
-	}) {
+	} & VariantProps<typeof sidebarMenuButtonVariants>) {
 	const { isMobile, state } = useSidebar();
 	const comp = useRender({
 		defaultTagName: "button",
-		props: mergeProps<"button">(
-			{
-				className: cn(
-					"peer/menu-button group/menu-button flex h-8 w-full items-center gap-2 overflow-hidden squircle fill-sidebar-foreground p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
-					"disabled:pointer-events-none disabled:opacity-50",
-					"hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground",
-					"active:bg-sidebar-accent active:text-sidebar-accent-foreground",
-					"data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:hover:bg-sidebar-accent",
-					"data-open:hover:bg-sidebar-accent/50 data-open:hover:text-sidebar-accent-foreground",
-					className,
-				),
-			},
-			props,
-		),
+		props: mergeProps<"button">({ className: cn(sidebarMenuButtonVariants({ variant, size }), className) }, props),
 		render: !tooltip ? render : <TooltipTrigger render={render} />,
 		state: {
 			slot: "sidebar-menu-button",

@@ -1,4 +1,5 @@
 import { router } from "../index";
+import { adminRouter } from "./admin";
 import { attendanceRouter } from "./attendance";
 import { authRouter } from "./auth";
 import { battingRouter } from "./batting";
@@ -12,6 +13,7 @@ import { potmRouter } from "./potm";
 import { teamsRouter } from "./teams";
 
 export const appRouter = router({
+	admin: adminRouter,
 	auth: authRouter,
 	matches: matchesRouter,
 	teams: teamsRouter,

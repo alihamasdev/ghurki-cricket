@@ -1,9 +1,11 @@
 import { type QueryClient } from "@tanstack/react-query";
-import { HeadContent, Outlet, createRootRouteWithContext } from "@tanstack/react-router";
+import { HeadContent, Outlet, createRootRouteWithContext, useRouter } from "@tanstack/react-router";
+import { useEffect } from "react";
 
 import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { onAuthStateChange } from "@/lib/auth";
 import { seo } from "@/lib/seo";
 import { type trpc } from "@/utils/trpc";
 
@@ -22,6 +24,17 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 });
 
 function RootComponent() {
+	const router = useRouter();
+	const { queryClient, trpc } = Route.useRouteContext();
+
+	useEffect(() => {
+		return onAuthStateChange(() => {
+			void queryClient.invalidateQueries({ queryKey: trpc.auth.me.queryKey() }).then(() => {
+				void router.invalidate();
+			});
+		});
+	}, [queryClient, router, trpc]);
+
 	return (
 		<TooltipProvider>
 			<HeadContent />
