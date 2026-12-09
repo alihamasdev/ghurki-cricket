@@ -8,11 +8,11 @@
 		],
 		"catalog": {
 			"@supabase/supabase-js": "^2.120.0",
-			"@tanstack/react-query": "^5.108.6",
+			"@tanstack/react-query": "^5.108.7",
 			"@tanstack/react-table": "^9.3.1",
-			"@trpc/client": "^11.36.5",
-			"@trpc/server": "^11.36.5",
-			"@trpc/tanstack-react-query": "^11.36.5",
+			"@trpc/client": "^11.36.8",
+			"@trpc/server": "^11.36.8",
+			"@trpc/tanstack-react-query": "^11.36.8",
 			"@types/bun": "^1.4.5",
 			"@types/express": "^5.0.6",
 			"@types/node": "^26.6.11",
@@ -56,18 +56,18 @@
 		"@shadcn/lint": "^0.2.5",
 		"@supabase/supabase-js": "catalog:",
 		"@tailwindcss/language-server": "^0.16.0",
-		"@tanstack/eslint-plugin-query": "^5.108.6",
+		"@tanstack/eslint-plugin-query": "^5.108.7",
 		"@types/bun": "catalog:",
 		"@types/node": "catalog:",
-		"lefthook": "^2.3.1",
-		"oxfmt": "^0.81.0",
+		"lefthook": "^2.3.2",
+		"oxfmt": "^0.82.0",
 		"oxlint": "1.96.0",
 		"sharp": "^0.35.6",
 		"tailwint": "^1.1.16",
 		"tsx": "^4.23.15",
 		"turbo": "^2.11.14",
 		"typescript": "catalog:",
-		"vercel": "^68.6.0"
+		"vercel": "^68.9.0"
 	},
 	"packageManager": "bun@1.3.14"
 }
