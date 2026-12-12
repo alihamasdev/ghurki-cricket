@@ -83,16 +83,6 @@ const createReadOnlyDb = (tx: Prisma.TransactionClient) => {
 			aggregate: tx.dates.aggregate.bind(tx.dates),
 			groupBy: tx.dates.groupBy.bind(tx.dates),
 		},
-		attendance: {
-			findMany: tx.attendance.findMany.bind(tx.attendance),
-			findFirst: tx.attendance.findFirst.bind(tx.attendance),
-			findFirstOrThrow: tx.attendance.findFirstOrThrow.bind(tx.attendance),
-			findUnique: tx.attendance.findUnique.bind(tx.attendance),
-			findUniqueOrThrow: tx.attendance.findUniqueOrThrow.bind(tx.attendance),
-			count: tx.attendance.count.bind(tx.attendance),
-			aggregate: tx.attendance.aggregate.bind(tx.attendance),
-			groupBy: tx.attendance.groupBy.bind(tx.attendance),
-		},
 		matches: {
 			findMany: tx.matches.findMany.bind(tx.matches),
 			findFirst: tx.matches.findFirst.bind(tx.matches),

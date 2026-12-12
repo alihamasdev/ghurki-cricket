@@ -3,18 +3,18 @@ import { ShieldIcon, UserIcon } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-export type AvatarVariant = "avatar" | "profile";
+type AvatarVariant = "avatar" | "profile";
 
-export function getPlayerImageUrl(name: string, variant: AvatarVariant = "avatar"): string {
+export const getPlayerImageUrl = (name: string, variant: AvatarVariant = "avatar"): string => {
 	if (!name) return "";
 
 	const normalizedName = encodeURIComponent(name.trim().toLowerCase());
 	const baseUrl = env.VITE_SERVER_URL.startsWith("http") ? env.VITE_SERVER_URL : "";
 
 	return `${baseUrl}/players/${normalizedName}/${variant}.webp`;
-}
+};
 
-export type PlayerAvatarProps = React.ComponentProps<typeof Avatar> & {
+type PlayerAvatarProps = React.ComponentProps<typeof Avatar> & {
 	name: string;
 	variant?: AvatarVariant;
 	style?: React.CSSProperties;
@@ -40,7 +40,7 @@ export function PlayerCell({ name, variant = "avatar", style, ...props }: Player
 	);
 }
 
-export type TeamAvatarProps = React.ComponentProps<typeof Avatar> & {
+type TeamAvatarProps = React.ComponentProps<typeof Avatar> & {
 	name?: string;
 };
 

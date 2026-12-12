@@ -1,5 +1,5 @@
 import { type QueryClient } from "@tanstack/react-query";
-import { HeadContent, Outlet, createRootRouteWithContext, useRouter } from "@tanstack/react-router";
+import { HeadContent, Link, Outlet, createRootRouteWithContext, useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
 
 import { AppSidebar } from "@/components/app-sidebar";
@@ -17,34 +17,43 @@ type RouterContext = {
 };
 
 export const Route = createRootRouteWithContext<RouterContext>()({
-	component: RootComponent,
 	head: () => ({
 		meta: [{ charSet: "utf-8" }, { name: "viewport", content: "width=device-width, initial-scale=1" }, ...seo().meta],
 	}),
-});
+	component: () => {
+		const router = useRouter();
+		const { queryClient, trpc } = Route.useRouteContext();
 
-function RootComponent() {
-	const router = useRouter();
-	const { queryClient, trpc } = Route.useRouteContext();
-
-	useEffect(() => {
-		return onAuthStateChange(() => {
-			void queryClient.invalidateQueries({ queryKey: trpc.auth.me.queryKey() }).then(() => {
-				void router.invalidate();
+		useEffect(() => {
+			return onAuthStateChange(() => {
+				void queryClient.invalidateQueries({ queryKey: trpc.auth.me.queryKey() }).then(() => {
+					void router.invalidate();
+				});
 			});
-		});
-	}, [queryClient, router, trpc]);
+		}, [queryClient, router, trpc]);
 
-	return (
-		<TooltipProvider>
-			<HeadContent />
-			<SidebarProvider>
-				<AppSidebar />
-				{/* oxlint-disable-next-line shadcn/no-restyle */}
-				<SidebarInset className="container gap-4 p-4">
-					<Outlet />
-				</SidebarInset>
-			</SidebarProvider>
-		</TooltipProvider>
-	);
-}
+		return (
+			<TooltipProvider>
+				<HeadContent />
+				<SidebarProvider>
+					<AppSidebar />
+					{/* oxlint-disable-next-line shadcn/no-restyle */}
+					<SidebarInset className="container gap-4 p-4">
+						<Outlet />
+						<footer className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
+							<p>&copy; {new Date().getFullYear()} Ghurki Cricket. All rights reserved.</p>
+							<nav aria-label="Legal" className="flex items-center gap-4">
+								<Link to="/privacy-policy" className="transition-colors hover:text-foreground">
+									Privacy Policy
+								</Link>
+								<Link to="/terms-of-service" className="transition-colors hover:text-foreground">
+									Terms of Service
+								</Link>
+							</nav>
+						</footer>
+					</SidebarInset>
+				</SidebarProvider>
+			</TooltipProvider>
+		);
+	},
+});
