@@ -9,17 +9,13 @@ config({ path: path.resolve(process.cwd(), ".env.local") });
 
 config({ path: path.resolve(process.cwd(), "apps/server/.env") });
 
-const storageUrl = process.env.SUPABASE_STORAGE_URL;
-
 const supabaseUrl =
-	process.env.SUPABASE_URL ||
-	(storageUrl ? new URL(storageUrl).origin : undefined) ||
-	(process.env.SUPABASE_PROJECT_REF ? `https://${process.env.SUPABASE_PROJECT_REF}.supabase.co` : undefined);
+	process.env.SUPABASE_URL || (process.env.SUPABASE_PROJECT_REF ? `https://${process.env.SUPABASE_PROJECT_REF}.supabase.co` : undefined);
 
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ACCESS_TOKEN;
 
 if (!supabaseUrl || !supabaseKey) {
-	console.error("❌ Missing SUPABASE_STORAGE_URL (or SUPABASE_URL) and SUPABASE_SERVICE_ROLE_KEY in .env.local or apps/server/.env!");
+	console.error("❌ Missing SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local or apps/server/.env!");
 	process.exit(1);
 }
 

@@ -51,8 +51,10 @@ if (env.NODE_ENV === "development") {
 	}
 }
 
-app.listen(env.PORT, () => {
-	console.log(`Server is running on http://localhost:${env.PORT}`);
+const PORT = 8000;
+
+app.listen(PORT, () => {
+	console.log(`Server is running on http://localhost:${PORT}`);
 });
 
 export default app;

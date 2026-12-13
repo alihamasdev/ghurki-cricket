@@ -6,14 +6,9 @@ const DEFAULT_ENVIRONMENT = "preview";
 const VALID_ENVIRONMENTS = new Set(["development", "preview", "production"]);
 const VERCEL_COMMAND = ["bunx", "vercel"] as const;
 const DEFAULT_FILES = ["apps/web/.env", "apps/server/.env"];
-const SKIP_KEYS = new Set(["BETTER_AUTH_URL", "NODE_ENV"]);
+const SKIP_KEYS = new Set(["NODE_ENV"]);
 
-const OVERRIDE_KEYS = new Map([
-	["NEXT_PUBLIC_SERVER_URL", "/api"],
-	["NUXT_PUBLIC_SERVER_URL", "/api"],
-	["PUBLIC_SERVER_URL", "/api"],
-	["VITE_SERVER_URL", "/api"],
-]);
+const OVERRIDE_KEYS = new Map([["VITE_SERVER_URL", "/api"]]);
 
 const args = process.argv.slice(2);
 const separatorIndex = args.indexOf("--");
@@ -82,7 +77,7 @@ if (localKeys.length > 0) {
 console.log(`Syncing ${env.size} env var(s) to Vercel ${environment}.`);
 
 for (const [key, value] of env.entries()) {
-	const isPublic = key.startsWith("VITE_") || key.startsWith("NEXT_PUBLIC_") || key.startsWith("PUBLIC_") || key === "PORT";
+	const isPublic = key.startsWith("VITE_");
 	const sensitivityFlag = isPublic ? ["--no-sensitive"] : [];
 
 	const result = spawnSync(

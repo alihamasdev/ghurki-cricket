@@ -37,7 +37,7 @@ async function getOrCreateServeUrl(): Promise<string> {
 					...(withTailwind.plugins ?? []),
 					new webpack.DefinePlugin({
 						"import.meta.env": JSON.stringify({
-							VITE_SERVER_URL: `http://localhost:${env.PORT}`,
+							VITE_SERVER_URL: `http://localhost:8000`,
 							DEV: true,
 						}),
 					}),

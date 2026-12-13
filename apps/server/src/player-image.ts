@@ -21,7 +21,7 @@ export async function handlePlayerImage(req: Request, res: Response): Promise<vo
 	const { playerId, variant } = parsed.data;
 
 	const folder = variant === "avatar" ? "avatars" : "profiles";
-	const upstreamUrl = `${env.SUPABASE_STORAGE_URL}/${folder}/${encodeURIComponent(playerId.trim().toLowerCase())}.webp`;
+	const upstreamUrl = `${env.SUPABASE_URL}/storage/v1/object/public/players/${folder}/${encodeURIComponent(playerId.trim().toLowerCase())}.webp`;
 
 	try {
 		const upstream = await fetch(upstreamUrl);

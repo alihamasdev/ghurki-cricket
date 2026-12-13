@@ -1,13 +1,9 @@
-import { env } from "@ghurki-cricket/env/server";
+const ALLOWED_ORIGINS = ["http://localhost:3000"];
 
 export const isAllowedOrigin = (origin: string | undefined): boolean => {
 	if (!origin) return true;
 
-	if (env.CORS_ORIGIN === "*" || env.CORS_ORIGIN === "") return true;
-
-	const configuredOrigins = env.CORS_ORIGIN.split(",").map((s) => s.trim());
-
-	if (configuredOrigins.includes("*") || configuredOrigins.includes(origin)) return true;
+	if (ALLOWED_ORIGINS.includes(origin)) return true;
 
 	try {
 		const { hostname } = new URL(origin);

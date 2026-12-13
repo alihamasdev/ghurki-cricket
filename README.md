@@ -70,7 +70,7 @@ Built as an integrated monorepo using **Turborepo** and **Bun**, the workspace s
 | **Web Frontend**     | [React 19](https://react.dev/), [Vite](https://vite.dev/), [TanStack Router](https://tanstack.com/router), [Tailwind CSS v4](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/), [Remotion](https://remotion.dev/) |
 | **Mobile App**       | [React Native](https://reactnative.dev/), [Expo SDK 58](https://expo.dev/), [Expo Router](https://docs.expo.dev/router/introduction/), [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)          |
 | **API Server**       | [Express 5](https://expressjs.com/), [tRPC v11](https://trpc.io/), [Helmet](https://helmetjs.github.io/), [CORS](https://github.com/expressjs/cors)                                                                            |
-| **Database & Cache** | [PostgreSQL](https://www.postgresql.org/), [Prisma ORM](https://www.prisma.io/), [Supabase Storage](https://supabase.com/storage)                                                                                              |
+| **Database & Auth**  | [PostgreSQL](https://www.postgresql.org/), [Prisma ORM](https://www.prisma.io/), [Supabase Auth](https://supabase.com/auth) & [Storage](https://supabase.com/storage)                                                          |
 | **Configuration**    | [@t3-oss/env-core](https://env.t3.gg/) for runtime environment validation, [Zod](https://zod.dev/)                                                                                                                             |
 
 ---
@@ -90,7 +90,8 @@ ghurki-cricket/
 │   └── env/               # Validated environment configurations for server, web, and native
 ├── players/               # Raw player images (avatars and profile portraits)
 ├── scripts/
-│   ├── sync-vercel-env.ts # CLI script to push local environment variables to Vercel
+│   ├── benchmark-routers.ts    # tRPC router latency benchmark script
+│   ├── sync-vercel-env.ts      # CLI script to push local environment variables to Vercel
 │   └── upload-player-images.ts # Image optimization and Supabase Storage upload script
 ├── logo.png               # Project branding asset
 ├── turbo.json             # Turborepo task pipeline configuration
@@ -115,21 +116,23 @@ Before setting up the project, make sure you have the following installed:
 ### 1. Clone the repository and install dependencies
 
 ```bash
-git clone https://github.com/your-username/ghurki-cricket.git
+git clone https://github.com/alihamasdev/ghurki-cricket.git
 cd ghurki-cricket
 bun install
 ```
 
 ### 2. Configure environment variables
 
-Copy the example environment file and configure your credentials:
+Copy the example environment files for each app and configure your credentials:
 
 ```bash
-cp .env.example .env.local
+cp apps/server/.env.example apps/server/.env
+cp apps/web/.env.example apps/web/.env
+cp apps/native/.env.example apps/native/.env # optional, for mobile
 ```
 
 > [!NOTE]
-> The backend server loads variables from `.env.local` or `apps/server/.env`. Refer to [Environment Variables](#environment-variables) for configuration details.
+> Refer to [Environment Variables](#environment-variables) for details on each variable.
 
 ### 3. Initialize the database
 
@@ -201,25 +204,28 @@ Environment variables are validated at runtime via `@ghurki-cricket/env` backed 
 
 ### Server & Database (`apps/server/.env` or `.env.local`)
 
-| Variable               | Description                                           | Example                                                              |
-| :--------------------- | :---------------------------------------------------- | :------------------------------------------------------------------- |
-| `DATABASE_URL`         | PostgreSQL connection string                          | `postgresql://user:pass@localhost:5432/ghurki_cricket?schema=public` |
-| `PORT`                 | HTTP port for the Express server (defaults to `8000`) | `8000`                                                               |
-| `CORS_ORIGIN`          | Allowed CORS origins (comma-separated or `*`)         | `http://localhost:3000`                                              |
-| `SUPABASE_STORAGE_URL` | Upstream Supabase Storage URL for player assets       | `https://<project-ref>.supabase.co/storage/v1/object/public/players` |
+| Variable       | Description                                      | Example                                                              |
+| :------------- | :----------------------------------------------- | :------------------------------------------------------------------- |
+| `DATABASE_URL` | PostgreSQL connection string                     | `postgresql://user:pass@localhost:5432/ghurki_cricket?schema=public` |
+| `SUPABASE_URL` | Supabase project URL (used for auth and storage) | `https://<project-ref>.supabase.co`                                  |
+| `SUPABASE_KEY` | Supabase publishable/anon key                    | `sb_publishable_...`                                                 |
+| `ADMIN_EMAIL`  | Optional admin account email for privileged ops  | `admin@mail.com` _(optional)_                                        |
 
-### Web Client (`apps/web/.env` or root `.env.local`)
+### Web Client (`apps/web/.env`)
 
-| Variable           | Description                                        | Default                                       |
-| :----------------- | :------------------------------------------------- | :-------------------------------------------- |
-| `VITE_SERVER_URL`  | Absolute URL or same-origin path to the API server | `http://localhost:8000` (dev) / `/api` (prod) |
-| `VITE_STORAGE_URL` | Optional direct Supabase Storage public CDN URL    | _(optional)_                                  |
+| Variable            | Description                                        | Example / Default                             |
+| :------------------ | :------------------------------------------------- | :-------------------------------------------- |
+| `VITE_SERVER_URL`   | Absolute URL or same-origin path to the API server | `http://localhost:8000` (dev) / `/api` (prod) |
+| `VITE_SUPABASE_URL` | Supabase project URL for client auth               | `https://<project-ref>.supabase.co`           |
+| `VITE_SUPABASE_KEY` | Supabase publishable/anon key for client auth      | `sb_publishable_...`                          |
 
 ### Mobile Client (`apps/native/.env`)
 
-| Variable                 | Description                                    | Example                     |
-| :----------------------- | :--------------------------------------------- | :-------------------------- |
-| `EXPO_PUBLIC_SERVER_URL` | Accessible API endpoint URL for mobile clients | `http://192.168.1.100:8000` |
+| Variable                   | Description                                    | Example                             |
+| :------------------------- | :--------------------------------------------- | :---------------------------------- |
+| `EXPO_PUBLIC_SERVER_URL`   | Accessible API endpoint URL for mobile clients | `http://192.168.1.100:8000`         |
+| `EXPO_PUBLIC_SUPABASE_URL` | Supabase project URL for mobile auth           | `https://<project-ref>.supabase.co` |
+| `EXPO_PUBLIC_SUPABASE_KEY` | Supabase publishable/anon key for mobile auth  | `sb_publishable_...`                |
 
 ---
 
@@ -227,24 +233,26 @@ Environment variables are validated at runtime via `@ghurki-cricket/env` backed 
 
 Run these scripts from the repository root:
 
-| Command                        | Action                                                         |
-| :----------------------------- | :------------------------------------------------------------- |
-| `bun run dev`                  | Start web, server, and native apps in watch mode via Turborepo |
-| `bun run dev:web`              | Start only the Vite web application                            |
-| `bun run dev:server`           | Start only the Express tRPC server                             |
-| `bun run dev:native`           | Start the Expo development server for the mobile app           |
-| `bun run build`                | Build all packages and applications for production             |
-| `bun run check`                | Run Oxlint and Oxfmt across the codebase                       |
-| `bun run check-types`          | Typecheck all monorepo workspaces (`tsc --noEmit`)             |
-| `bun run db:generate`          | Generate the Prisma client in `packages/db`                    |
-| `bun run db:push`              | Synchronize database schema with the Prisma schema             |
-| `bun run db:migrate`           | Apply pending database migrations                              |
-| `bun run db:studio`            | Open Prisma Studio in the browser                              |
-| `bun run upload-player-images` | Optimize and upload player photos to Supabase Storage          |
-| `bun run env:prev`             | Sync local `.env` variables to Vercel preview environments     |
-| `bun run env:prod`             | Sync local `.env` variables to Vercel production environments  |
-| `bun run deploy:prev`          | Deploy a preview build using Vercel CLI                        |
-| `bun run deploy:prod`          | Deploy directly to Vercel production                           |
+| Command                        | Action                                                        |
+| :----------------------------- | :------------------------------------------------------------ |
+| `bun run dev`                  | Start web and server apps in watch mode via Turborepo         |
+| `bun run dev:web`              | Start only the Vite web application                           |
+| `bun run dev:server`           | Start only the Express tRPC server                            |
+| `bun run dev:native`           | Start the Expo development server for the mobile app          |
+| `bun run dev:vercel`           | Run the full Vercel Services stack locally (`vercel dev -L`)  |
+| `bun run build`                | Build all packages and applications for production            |
+| `bun run check`                | Run Oxlint and Oxfmt across the codebase                      |
+| `bun run check-types`          | Typecheck all monorepo workspaces (`tsc --noEmit`)            |
+| `bun run db:generate`          | Generate the Prisma client in `packages/db`                   |
+| `bun run db:push`              | Synchronize database schema with the Prisma schema            |
+| `bun run db:migrate`           | Apply pending database migrations                             |
+| `bun run db:studio`            | Open Prisma Studio in the browser                             |
+| `bun run upload-player-images` | Optimize and upload player photos to Supabase Storage         |
+| `bun run env:prev`             | Sync local `.env` variables to Vercel preview environments    |
+| `bun run env:prod`             | Sync local `.env` variables to Vercel production environments |
+| `bun run deploy:check`         | Verify the production Vercel build locally (`vercel build`)   |
+| `bun run deploy:prev`          | Deploy a preview build using Vercel CLI                       |
+| `bun run deploy:prod`          | Deploy directly to Vercel production                          |
 
 ---
 
@@ -252,10 +260,9 @@ Run these scripts from the repository root:
 
 Player avatars and full portraits are processed and uploaded to Supabase Storage using Sharp:
 
-1. Place source photos in the `players/` directory:
-   - Avatars: `players/avatars/<player-name>.png`
-   - Profiles: `players/profiles/<player-name>.png`
-2. Ensure `SUPABASE_STORAGE_URL` (or `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`) are present in `.env.local`.
+1. Place raw source photos directly in the `players/` directory (`.png`, `.jpg`, `.jpeg`, or `.webp`):
+   - `players/<player-name>.png` (the script automatically resizes and outputs `players/avatars/<player-name>.webp` and `players/profiles/<player-name>.webp`)
+2. Ensure `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are present in `.env.local`.
 3. Execute the image processing script:
 
 ```bash

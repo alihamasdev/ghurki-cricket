@@ -25,7 +25,7 @@
 					"src": "/players/(.*)"
 				},
 				{
-					"src": "/api/((?!auth(?:/|$)).*)",
+					"src": "/api/(.*)",
 					"transforms": [
 						{
 							"type": "request.path",
