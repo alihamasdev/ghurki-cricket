@@ -78,7 +78,7 @@ console.log(`Syncing ${env.size} env var(s) to Vercel ${environment}.`);
 
 for (const [key, value] of env.entries()) {
 	const isPublic = key.startsWith("VITE_");
-	const sensitivityFlag = isPublic ? ["--no-sensitive"] : [];
+	const sensitivityFlag = isPublic ? ["--no-sensitive"] : ["--sensitive"];
 
 	const result = spawnSync(
 		VERCEL_COMMAND[0],

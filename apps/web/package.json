@@ -39,6 +39,7 @@
 	},
 	"devDependencies": {
 		"@ghurki-cricket/config": "workspace:*",
+		"@ghurki-cricket/seo": "workspace:*",
 		"@tanstack/router-cli": "^1.168.2",
 		"@tanstack/router-plugin": "^1.170.1",
 		"@types/node": "catalog:",

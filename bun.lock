@@ -135,6 +135,7 @@
       },
       "devDependencies": {
         "@ghurki-cricket/config": "workspace:*",
+        "@ghurki-cricket/seo": "workspace:*",
         "@tanstack/router-cli": "^1.168.2",
         "@tanstack/router-plugin": "^1.170.1",
         "@types/node": "catalog:",
@@ -198,6 +199,16 @@
         "@ghurki-cricket/config": "workspace:*",
         "@types/bun": "catalog:",
         "typescript": "catalog:",
+      },
+    },
+    "packages/seo": {
+      "name": "@ghurki-cricket/seo",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@ghurki-cricket/config": "workspace:*",
+        "@types/node": "catalog:",
+        "typescript": "catalog:",
+        "vite": "^8.4.2",
       },
     },
   },
@@ -563,6 +574,8 @@
     "@ghurki-cricket/db": ["@ghurki-cricket/db@workspace:packages/db"],
 
     "@ghurki-cricket/env": ["@ghurki-cricket/env@workspace:packages/env"],
+
+    "@ghurki-cricket/seo": ["@ghurki-cricket/seo@workspace:packages/seo"],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
@@ -3078,6 +3091,8 @@
 
     "@expo/xcpretty/js-yaml": ["js-yaml@4.3.2", "", { "dependencies": { "argparse": "^2.0.1" }, "bin": { "js-yaml": "bin/js-yaml.js" } }, "sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA=="],
 
+    "@ghurki-cricket/seo/typescript": ["typescript@7.2.0-dev.20261214.1", "", { "optionalDependencies": { "@typescript/typescript-darwin-arm64": "7.2.0-dev.20261214.1", "@typescript/typescript-darwin-x64": "7.2.0-dev.20261214.1", "@typescript/typescript-linux-arm": "7.2.0-dev.20261214.1", "@typescript/typescript-linux-arm64": "7.2.0-dev.20261214.1", "@typescript/typescript-linux-x64": "7.2.0-dev.20261214.1", "@typescript/typescript-win32-arm64": "7.2.0-dev.20261214.1", "@typescript/typescript-win32-x64": "7.2.0-dev.20261214.1" }, "bin": { "tsc": "bin/tsc.js" } }, "sha512-pnK7/DatLfPiOCy296a/3ylcIWtnfuV9dv91Abm1mObqZqzIaGrBTu/9rJ0pGJRYpeKkD8xgw+IrnqDbYUEOGw=="],
+
     "@isaacs/cliui/string-width": ["string-width@5.1.2", "", { "dependencies": { "eastasianwidth": "^0.2.0", "emoji-regex": "^9.2.2", "strip-ansi": "^7.0.1" } }, "sha512-HnLOCR3vjcY8beoNLtcjZ5/nxn2afmME6lhrDrebokqMap+XbeW8n9TXpPDOqdGK5qcI3oT0GKTW6wC7EMiVqA=="],
 
     "@isaacs/cliui/wrap-ansi": ["wrap-ansi@8.1.0", "", { "dependencies": { "ansi-styles": "^6.1.0", "string-width": "^5.0.1", "strip-ansi": "^7.0.1" } }, "sha512-si7QWI6zUMq56bESFvagtmzMdGOtoxfR+Sez11Mobfc7tm+VkUckk9bW2UeffTGVUbOksxmSw0AA2gs8g71NCQ=="],
@@ -3609,6 +3624,20 @@
     "@expo/package-manager/ora/log-symbols": ["log-symbols@2.2.0", "", { "dependencies": { "chalk": "^2.0.1" } }, "sha512-VeIAFslyIerEJLXHziedo2basKbMKtTw3vfn5IzG0XTjhAVEJyNHnL2p7vc+wBDSdQuUpNw3M2u6xb9QsAY5Eg=="],
 
     "@expo/package-manager/ora/strip-ansi": ["strip-ansi@5.2.0", "", { "dependencies": { "ansi-regex": "^4.1.0" } }, "sha512-DuRs1gKbBqsMKIZlrffwlug8MHkcnpjs5VPmL1PAh+mA30U0DTotfDZ0d2UUsXpPmPmMMJ6W773MaA3J+lbiWA=="],
+
+    "@ghurki-cricket/seo/typescript/@typescript/typescript-darwin-arm64": ["@typescript/typescript-darwin-arm64@7.2.0-dev.20261214.1", "", { "os": "darwin", "cpu": "arm64" }, "sha512-DVl5tcnbnVQqiJE145KauaHWLeapZvKN4n2szIHH5Ojl7zva4tgwK52PA8p1hKBACLQ8BbucfJEsk90KA3NnHg=="],
+
+    "@ghurki-cricket/seo/typescript/@typescript/typescript-darwin-x64": ["@typescript/typescript-darwin-x64@7.2.0-dev.20261214.1", "", { "os": "darwin", "cpu": "x64" }, "sha512-UxGouqfcOT0vtJpLXFlFa46hkVi4/sRT/bmWhI2xkF2dnTi7Lla+UhOdklJazThLDHHM8pY1VmWVDvGsBKe0lw=="],
+
+    "@ghurki-cricket/seo/typescript/@typescript/typescript-linux-arm": ["@typescript/typescript-linux-arm@7.2.0-dev.20261214.1", "", { "os": "linux", "cpu": "arm" }, "sha512-IZR4BWJfz/xxL6xXcQALF2419BuTrdNoiOjJEis9B+Xht4SbsM9b3Q3prbfO/OaWiKk+I85IRZKTgu703AmqNg=="],
+
+    "@ghurki-cricket/seo/typescript/@typescript/typescript-linux-arm64": ["@typescript/typescript-linux-arm64@7.2.0-dev.20261214.1", "", { "os": "linux", "cpu": "arm64" }, "sha512-nc2wVMYx8LZp4B1E4Svfes6U51B7a9lypvLdLZI8cgLVu1wW5dExqV9G5SMxxxJO3GeNf7djuHMKsfR6H1Oa/Q=="],
+
+    "@ghurki-cricket/seo/typescript/@typescript/typescript-linux-x64": ["@typescript/typescript-linux-x64@7.2.0-dev.20261214.1", "", { "os": "linux", "cpu": "x64" }, "sha512-6mGqumFKKVsJH8GfpEgtuWpb1x/afXpszVoQsOoF4xFoiG+39l3uWqfYVe4D5nkmVxSMB1hlToDronOShWTwnQ=="],
+
+    "@ghurki-cricket/seo/typescript/@typescript/typescript-win32-arm64": ["@typescript/typescript-win32-arm64@7.2.0-dev.20261214.1", "", { "os": "win32", "cpu": "arm64" }, "sha512-l4A4azlhAeYmZweZeYsQNANbUW0B8Tm/cGzxMhqyhsmes7WNXD5gGit3KP3BifwInTTlRqlPLcU/9av78uSL9w=="],
+
+    "@ghurki-cricket/seo/typescript/@typescript/typescript-win32-x64": ["@typescript/typescript-win32-x64@7.2.0-dev.20261214.1", "", { "os": "win32", "cpu": "x64" }, "sha512-f3GITM3ec9HWb06Np4mGLgsHJpgHBQh6nJaTTzPR65NWgdMHrimViXbMIUemuywPZ/Imft15S/a/FFOdDkcpXA=="],
 
     "@isaacs/cliui/string-width/emoji-regex": ["emoji-regex@9.2.2", "", {}, "sha512-L18DaJsXSUk2+42pv8mLs5jJT2hqFkFE4j21wOmgbUqsZ2hL72NsUU785g9RXgo3s0ZNgVl42TiHp3ZtOv/Vyg=="],
 

@@ -29,13 +29,13 @@ app.use(
 
 app.use(express.json({ limit: env.NODE_ENV === "development" ? "50mb" : "1mb" }));
 
-app.get(["/", "/api"], (_req, res) => {
+app.get("/api", (_req, res) => {
 	res.status(200).send("OK");
 });
 
-app.get(["/og", "/api/og"], handleOgImage);
+app.get("/api/og", handleOgImage);
 
-app.use(["/trpc", "/api/trpc"], createExpressMiddleware({ router, createContext }));
+app.use("/api/trpc", createExpressMiddleware({ router, createContext }));
 
 app.get(["/players/:playerId.webp", "/players/:playerId/:variant.webp"], handlePlayerImage);
 
@@ -43,18 +43,16 @@ if (env.NODE_ENV === "development") {
 	try {
 		const { exportTimelineHandler, getExportProgressHandler, downloadExportedVideoHandler } = await import("./render-timeline");
 
-		app.post(["/export-timeline", "/api/export-timeline"], exportTimelineHandler);
-		app.get(["/export-timeline/progress/:renderId", "/api/export-timeline/progress/:renderId"], getExportProgressHandler);
-		app.get(["/export-timeline/download/:renderId", "/api/export-timeline/download/:renderId"], downloadExportedVideoHandler);
+		app.post("/api/export-timeline", exportTimelineHandler);
+		app.get("/api/export-timeline/progress/:renderId", getExportProgressHandler);
+		app.get("/api/export-timeline/download/:renderId", downloadExportedVideoHandler);
 	} catch {
 		// Render module is dev-only and omitted from production builds
 	}
 }
 
-const PORT = 8000;
-
-app.listen(PORT, () => {
-	console.log(`Server is running on http://localhost:${PORT}`);
+app.listen(8000, () => {
+	console.log(`Server is running on http://localhost:8000`);
 });
 
 export default app;

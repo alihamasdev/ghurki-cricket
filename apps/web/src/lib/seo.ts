@@ -1,17 +1,11 @@
 import { env } from "@ghurki-cricket/env/web";
 
 function getOgBaseUrl(): string {
-	const serverUrl = env.VITE_SERVER_URL;
-
-	if (serverUrl.startsWith("http://") || serverUrl.startsWith("https://")) {
-		return serverUrl;
-	}
-
 	if (typeof window !== "undefined") {
-		return `${window.location.origin}${serverUrl}`;
+		return `${window.location.origin}${env.VITE_SERVER_URL}`;
 	}
 
-	return `https://stats.alihamas.pk${serverUrl}`;
+	return `https://stats.alihamas.pk${env.VITE_SERVER_URL}`;
 }
 
 export function seo(title?: string, description?: string) {
@@ -22,9 +16,7 @@ export function seo(title?: string, description?: string) {
 	const fullTitle = title?.trim() ? (title.includes(siteName) ? title.trim() : `${title.trim()} | ${siteName}`) : siteName;
 
 	const imageTitle = title?.trim() || siteName;
-	const ogBaseUrl = getOgBaseUrl();
-	const normalizedOgBase = ogBaseUrl.endsWith("/api") ? ogBaseUrl : `${ogBaseUrl}/api`;
-	const ogImageUrl = `${normalizedOgBase}/og?title=${encodeURIComponent(imageTitle)}&description=${encodeURIComponent(desc)}`;
+	const ogImageUrl = `${getOgBaseUrl()}/og?title=${encodeURIComponent(imageTitle)}&description=${encodeURIComponent(desc)}`;
 
 	return {
 		meta: [

@@ -48,7 +48,7 @@ export function ExportTimeline({ timeline, title, unit = "runs" }: ExportTimelin
 	/**  Mutation to start the export job on the backend */
 	const exportMutation = useMutation({
 		mutationFn: async () => {
-			const res = await fetch(`${serverUrl}/api/export-timeline`, {
+			const res = await fetch(`${serverUrl}/export-timeline`, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({
@@ -90,7 +90,7 @@ export function ExportTimeline({ timeline, title, unit = "runs" }: ExportTimelin
 	const progressQuery = useQuery({
 		queryKey: ["timeline-export-progress", serverUrl, renderId, aspectRatio, speed],
 		queryFn: async () => {
-			const res = await fetch(`${serverUrl}/api/export-timeline/progress/${renderId}`);
+			const res = await fetch(`${serverUrl}/export-timeline/progress/${renderId}`);
 
 			if (!res.ok) {
 				throw new Error("Failed to check render status");
@@ -113,7 +113,7 @@ export function ExportTimeline({ timeline, title, unit = "runs" }: ExportTimelin
 				const speedSuffix = speed === 1 ? "" : `-${speed}x`;
 				const filename = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${ratioSuffix}${speedSuffix}.mp4`;
 
-				const downloadUrl = `${serverUrl}/api/export-timeline/download/${renderId}?filename=${encodeURIComponent(filename)}`;
+				const downloadUrl = `${serverUrl}/export-timeline/download/${renderId}?filename=${encodeURIComponent(filename)}`;
 
 				const link = document.createElement("a");
 				link.href = downloadUrl;

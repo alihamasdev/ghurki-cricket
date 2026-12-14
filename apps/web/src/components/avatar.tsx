@@ -1,15 +1,13 @@
-import { env } from "@ghurki-cricket/env/web";
 import { ShieldIcon, UserIcon } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 type AvatarVariant = "avatar" | "profile";
 
-export const getPlayerImageUrl = (name: string, variant: AvatarVariant = "avatar"): string => {
+export const getPlayerImageUrl = (name: string, variant: AvatarVariant = "avatar", baseUrl = ""): string => {
 	if (!name) return "";
 
 	const normalizedName = encodeURIComponent(name.trim().toLowerCase());
-	const baseUrl = env.VITE_SERVER_URL.startsWith("http") ? env.VITE_SERVER_URL : "";
 
 	return `${baseUrl}/players/${normalizedName}/${variant}.webp`;
 };

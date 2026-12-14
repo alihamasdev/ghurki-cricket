@@ -1,0 +1,15 @@
+{
+	"name": "@ghurki-cricket/seo",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"devDependencies": {
+		"@ghurki-cricket/config": "workspace:*",
+		"@types/node": "catalog:",
+		"typescript": "catalog:",
+		"vite": "^8.4.2"
+	}
+}

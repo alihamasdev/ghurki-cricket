@@ -25,19 +25,21 @@
 					"src": "/players/(.*)"
 				},
 				{
-					"src": "/api/(.*)",
-					"transforms": [
-						{
-							"type": "request.path",
-							"op": "set",
-							"args": "/$1"
-						}
-					]
+					"src": "/api"
+				},
+				{
+					"src": "/api/(.*)"
 				}
 			]
 		}
 	},
 	"rewrites": [
+		{
+			"source": "/api",
+			"destination": {
+				"service": "server"
+			}
+		},
 		{
 			"source": "/api/(.*)",
 			"destination": {

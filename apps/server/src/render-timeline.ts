@@ -37,7 +37,9 @@ async function getOrCreateServeUrl(): Promise<string> {
 					...(withTailwind.plugins ?? []),
 					new webpack.DefinePlugin({
 						"import.meta.env": JSON.stringify({
-							VITE_SERVER_URL: `http://localhost:8000`,
+							VITE_SERVER_URL: "/api",
+							VITE_SUPABASE_URL: "http://localhost:8000",
+							VITE_SUPABASE_KEY: "remotion-render",
 							DEV: true,
 						}),
 					}),
@@ -142,6 +144,7 @@ export async function exportTimelineHandler(req: Request, res: Response) {
 					unit,
 					aspectRatio,
 					speed,
+					imageBaseUrl: "http://localhost:8000",
 				},
 			});
 
@@ -179,6 +182,7 @@ export async function exportTimelineHandler(req: Request, res: Response) {
 					unit,
 					aspectRatio,
 					speed,
+					imageBaseUrl: "http://localhost:8000",
 				},
 				onProgress: ({ progress }) => {
 					renderState.progress = Math.round(progress * 100);

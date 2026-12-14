@@ -2,8 +2,10 @@ import { createEnv } from "@t3-oss/env-core";
 import { z } from "zod";
 
 const serverUrlSchema = z
-	.union([z.url(), z.string().regex(/^\/(?!\/)/, "Use an absolute URL or a same-origin path like /api")])
-	.transform((val) => val.replace(/\/+$/, ""));
+	.string()
+	.regex(/^\/(?!\/)/, "Use a same-origin path like /api")
+	.transform((val) => val.replace(/\/+$/, ""))
+	.default("/api");
 
 export const env = createEnv({
 	clientPrefix: "VITE_",

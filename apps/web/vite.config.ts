@@ -1,3 +1,4 @@
+import { seo } from "@ghurki-cricket/seo";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
@@ -9,15 +10,11 @@ export default defineConfig({
 		host: true,
 		proxy: {
 			"^/players/.*\\.webp$": {
-				target: process.env.VITE_SERVER_URL,
+				target: "http://localhost:8000",
 				changeOrigin: true,
 			},
-			"^/api/.*": {
-				target: process.env.VITE_SERVER_URL,
-				changeOrigin: true,
-			},
-			"^/og": {
-				target: process.env.VITE_SERVER_URL,
+			"^/api(/.*)?$": {
+				target: "http://localhost:8000",
 				changeOrigin: true,
 			},
 		},
@@ -29,6 +26,7 @@ export default defineConfig({
 		tailwindcss(),
 		tanstackRouter({ target: "react", autoCodeSplitting: true }),
 		react(),
+		seo(),
 		{
 			name: "google-analytics",
 			apply: "build",

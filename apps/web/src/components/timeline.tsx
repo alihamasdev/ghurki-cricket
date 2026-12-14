@@ -54,12 +54,13 @@ export type TimelineCompositionProps = {
 	unit?: string;
 	aspectRatio?: "16:9" | "1:1";
 	speed?: number;
+	imageBaseUrl?: string;
 };
 
 /**
  * Remotion Composition component that renders the leaderboard race using Tailwind CSS flex layout.
  */
-export function TimelineComposition({ timeline, title = "Timeline", unit = "runs" }: TimelineCompositionProps) {
+export function TimelineComposition({ timeline, title = "Timeline", unit = "runs", imageBaseUrl }: TimelineCompositionProps) {
 	const frame = useCurrentFrame();
 	const { durationInFrames, width, height } = useVideoConfig();
 
@@ -215,7 +216,7 @@ export function TimelineComposition({ timeline, title = "Timeline", unit = "runs
 					const barWidth = Math.max(12, (player.runs / maxScore) * availableBarWidth);
 					const barY = player.smoothY;
 					const color = getPlayerColor(player.name);
-					const avatarUrl = getPlayerImageUrl(player.name, "avatar");
+					const avatarUrl = getPlayerImageUrl(player.name, "avatar", imageBaseUrl);
 					const opacity = Math.max(0, Math.min(1, (9.6 * rowHeight - barY) / (0.6 * rowHeight)));
 
 					return (
