@@ -132,11 +132,3 @@ export function GithubIcon({ ...props }: React.ComponentProps<"svg">) {
 		</svg>
 	);
 }
-
-export function DatabaseIcon({ ...props }: React.ComponentProps<"svg">) {
-	return (
-		<svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 16 16" {...props}>
-			<path d="M8 1C4.134 1 1 2.119 1 3.5S4.134 6 8 6s7-1.119 7-2.5S11.866 1 8 1m-7 4.219V8c0 1.381 3.134 2.5 7 2.5s7-1.119 7-2.5V5.219C13.484 6.292 10.916 7 8 7S2.516 6.292 1 5.219m0 4.5V12.5C1 13.881 4.134 15 8 15s7-1.119 7-2.5V9.719C13.484 10.792 10.916 11.5 8 11.5S2.516 10.792 1 9.719" />
-		</svg>
-	);
-}

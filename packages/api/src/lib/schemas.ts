@@ -55,3 +55,11 @@ export const comparePlayerSchema = dateSchema.pick({ rivalry: true }).extend({
 	player1: z.string().optional().catch(undefined),
 	player2: z.string().optional().catch(undefined),
 });
+
+export const playerSchema = z.object({
+	currentName: z.string().trim().min(1, "Current player name is required"),
+	name: z.string().trim().min(1, "Player name is required").max(80, "Player name is too long"),
+	group: z.enum(groupFilters),
+	role: z.string().trim().min(1, "Role is required").max(80, "Role is too long"),
+	avatar: z.string().nullable().optional(),
+});

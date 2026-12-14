@@ -1,14 +1,6 @@
 import { type OAuthProvider } from "@ghurki-cricket/api/types";
-import { env } from "@ghurki-cricket/env/web";
-import { createClient } from "@supabase/supabase-js";
 
-const supabase = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_KEY, {
-	auth: {
-		autoRefreshToken: true,
-		persistSession: true,
-		detectSessionInUrl: true,
-	},
-});
+import { auth } from "./index";
 
 /**
  * Starts an OAuth sign-in flow with the given provider (defaults to GitHub).
@@ -16,7 +8,7 @@ const supabase = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_KEY, {
 export async function signIn(provider: OAuthProvider = "github", options?: { redirectTo?: string }) {
 	const redirectTo = options?.redirectTo ?? (typeof window !== "undefined" ? window.location.origin : undefined);
 
-	const { error } = await supabase.auth.signInWithOAuth({
+	const { error } = await auth.signInWithOAuth({
 		provider,
 		options: redirectTo ? { redirectTo } : undefined,
 	});
@@ -30,7 +22,7 @@ export async function signIn(provider: OAuthProvider = "github", options?: { red
  * Signs out the current user from the browser session.
  */
 export async function signOut() {
-	const { error } = await supabase.auth.signOut();
+	const { error } = await auth.signOut();
 
 	if (error) {
 		throw error;
@@ -45,7 +37,7 @@ export async function getAccessToken(): Promise<string | null> {
 		return null;
 	}
 
-	const { data } = await supabase.auth.getSession();
+	const { data } = await auth.getSession();
 
 	return data.session?.access_token ?? null;
 }
@@ -55,7 +47,7 @@ export async function getAccessToken(): Promise<string | null> {
  * Returns an unsubscribe function.
  */
 export function onAuthStateChange(callback: () => void): () => void {
-	const { data } = supabase.auth.onAuthStateChange(() => {
+	const { data } = auth.onAuthStateChange(() => {
 		callback();
 	});
 

@@ -9,7 +9,7 @@ export default defineConfig({
 		port: 3000,
 		host: true,
 		proxy: {
-			"^/players/.*\\.webp$": {
+			"^/players/.*\\.webp(\\?.*)?$": {
 				target: "http://localhost:8000",
 				changeOrigin: true,
 			},

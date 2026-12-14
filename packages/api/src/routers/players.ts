@@ -1,6 +1,7 @@
 import { db } from "@ghurki-cricket/db";
 
 import { publicProcedure, router } from "../index";
+import type { GroupFilter } from "../lib/filters";
 import { getGroup } from "../lib/helpers";
 import { comparePlayerSchema, groupSchema } from "../lib/schemas";
 import type { ComparePlayersData, ComparePlayersStats } from "../lib/types";
@@ -12,13 +13,15 @@ export const playerRouter = router({
 	 * @param input - Player group filter ("core", "friends", "family", or "all").
 	 * @returns Array of player profiles with name, role, and avatar ordered by name ascending.
 	 */
-	list: publicProcedure.input(groupSchema).query(async ({ input }) => {
-		return await db.players.findMany({
-			orderBy: { name: "asc" },
-			where: { group: getGroup(input) },
-			select: { name: true, role: true, avatar: true },
-		});
-	}),
+	list: publicProcedure
+		.input(groupSchema)
+		.query(async ({ input }): Promise<Array<{ name: string; role: string; group: GroupFilter; avatar: string | null }>> => {
+			return await db.players.findMany({
+				orderBy: { name: "asc" },
+				where: { group: getGroup(input) },
+				select: { name: true, role: true, group: true, avatar: true },
+			});
+		}),
 
 	/**
 	 * Compares head-to-head batting vs bowling statistics between two players.

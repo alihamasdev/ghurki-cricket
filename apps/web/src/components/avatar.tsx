@@ -4,22 +4,24 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 type AvatarVariant = "avatar" | "profile";
 
-export const getPlayerImageUrl = (name: string, variant: AvatarVariant = "avatar", baseUrl = ""): string => {
+export const getPlayerImageUrl = (name: string, variant: AvatarVariant = "avatar", baseUrl = "", version?: string | null): string => {
 	if (!name) return "";
 
 	const normalizedName = encodeURIComponent(name.trim().toLowerCase());
+	const query = version ? `?v=${encodeURIComponent(version)}` : "";
 
-	return `${baseUrl}/players/${normalizedName}/${variant}.webp`;
+	return `${baseUrl}/players/${normalizedName}/${variant}.webp${query}`;
 };
 
 type PlayerAvatarProps = React.ComponentProps<typeof Avatar> & {
 	name: string;
 	variant?: AvatarVariant;
+	version?: string | null;
 	style?: React.CSSProperties;
 };
 
-export function PlayerAvatar({ name, variant = "avatar", ...props }: PlayerAvatarProps) {
-	const src = getPlayerImageUrl(name, variant);
+export function PlayerAvatar({ name, variant = "avatar", version, ...props }: PlayerAvatarProps) {
+	const src = getPlayerImageUrl(name, variant, "", version);
 
 	return (
 		<Avatar size="sm" {...props} data-name={src}>

@@ -42,8 +42,7 @@
 		"dev:web": "turbo run dev -F web --",
 		"env:prev": "tsx scripts/sync-vercel-env.ts preview",
 		"env:prod": "tsx scripts/sync-vercel-env.ts production",
-		"prepare": "test -d .git && lefthook install || true",
-		"upload-player-images": "bun scripts/upload-player-images.ts"
+		"prepare": "test -d .git && lefthook install || true"
 	},
 	"dependencies": {
 		"@ghurki-cricket/env": "workspace:*",
@@ -54,7 +53,6 @@
 		"@ghurki-cricket/config": "workspace:*",
 		"@oxlint/plugins": "1.96.0",
 		"@shadcn/lint": "^0.2.5",
-		"@supabase/supabase-js": "catalog:",
 		"@tailwindcss/language-server": "^0.16.0",
 		"@tanstack/eslint-plugin-query": "^5.108.7",
 		"@types/bun": "catalog:",
@@ -62,7 +60,6 @@
 		"lefthook": "^2.3.2",
 		"oxfmt": "^0.82.0",
 		"oxlint": "1.96.0",
-		"sharp": "^0.35.6",
 		"tailwint": "^1.1.16",
 		"tsx": "^4.23.15",
 		"turbo": "^2.11.14",

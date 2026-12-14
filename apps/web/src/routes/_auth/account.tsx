@@ -6,7 +6,7 @@ import { PageLayout } from "@/components/page-layout";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { signOut } from "@/lib/auth";
+import { signOut } from "@/lib/supabase/auth";
 
 export const Route = createFileRoute("/_auth/account")({
 	component: () => {

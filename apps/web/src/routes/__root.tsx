@@ -5,8 +5,8 @@ import { useEffect } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { onAuthStateChange } from "@/lib/auth";
 import { seo } from "@/lib/seo";
+import { onAuthStateChange } from "@/lib/supabase/auth";
 import { type trpc } from "@/utils/trpc";
 
 import "../index.css";

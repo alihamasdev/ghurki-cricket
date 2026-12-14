@@ -4,7 +4,7 @@ import pg from "pg";
 
 import { PrismaClient } from "../prisma/generated/client";
 
-export { Prisma } from "../prisma/generated/client";
+export { Prisma, type PlayerGroup } from "../prisma/generated/client";
 
 // SAFETY: globalThis persists the Prisma client instance across hot module reloads in development.
 const globalForPrisma = globalThis as {

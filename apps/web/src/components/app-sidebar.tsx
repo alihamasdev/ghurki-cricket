@@ -19,7 +19,6 @@ import {
 	BallIcon,
 	BatIcon,
 	CalendarIcon,
-	DatabaseIcon,
 	GithubIcon,
 	MatchesIcon,
 	MedalIcon,
@@ -47,7 +46,7 @@ import {
 	SidebarMenuItem,
 	useSidebar,
 } from "@/components/ui/sidebar";
-import { signIn } from "@/lib/auth";
+import { signIn } from "@/lib/supabase/auth";
 import { trpc } from "@/utils/trpc";
 
 type SidebarItem = Array<{
@@ -89,11 +88,6 @@ export const sidebarList: SidebarList = [
 			{ name: "Team vs Team", href: "/compare/teams", icon: TeamVsTeamIcon, search: compareTeamSchema },
 			{ name: "Player vs Player", href: "/compare/players", icon: PlayerVsPlayerIcon, search: comparePlayerSchema },
 		],
-	},
-	{
-		label: "Admin",
-		adminOnly: true,
-		items: [{ name: "SQL Editor", href: "/sql-editor", icon: DatabaseIcon }],
 	},
 ];
 
