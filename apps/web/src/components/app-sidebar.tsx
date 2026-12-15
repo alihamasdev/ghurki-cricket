@@ -100,14 +100,10 @@ export function AppSidebar() {
 	const isAdmin = user?.role === "admin";
 
 	return (
-		<Sidebar variant="floating" collapsible="icon">
+		<Sidebar variant="inset" collapsible="icon">
 			<SidebarHeader>
 				<Link to="/" className={cn("flex items-center justify-center", state === "collapsed" && "size-8")}>
-					{state === "expanded" ? (
-						<h1 className="text-center text-xl font-semibold">Ghurki Cricket</h1>
-					) : (
-						<StumprIcon className="size-4 fill-primary" />
-					)}
+					{state === "expanded" ? <h1 className="text-center text-xl font-semibold">Ghurki Cricket</h1> : <StumprIcon className="size-4" />}
 				</Link>
 			</SidebarHeader>
 			<SidebarContent>

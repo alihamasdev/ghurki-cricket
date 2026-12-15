@@ -35,7 +35,7 @@ function HomeRoute() {
 							render={
 								<Link to={href}>
 									<ItemMedia variant="icon">
-										<Icon className="fill-primary" />
+										<Icon />
 									</ItemMedia>
 									<ItemContent>
 										<ItemTitle>{name}</ItemTitle>

@@ -12,13 +12,13 @@ type PageLayoutProps = React.PropsWithChildren<{
 export function PageLayout({ title, headerRight, children }: PageLayoutProps) {
 	return (
 		<>
-			<div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+			<header className="mb-0 grid grid-cols-1 gap-3 py-3 md:grid-cols-2">
 				<div className="flex items-center gap-3">
 					<SidebarTrigger className="xl:hidden" />
 					<h1 className="text-xl/9 font-semibold">{title}</h1>
 				</div>
 				{headerRight}
-			</div>
+			</header>
 			{children}
 		</>
 	);

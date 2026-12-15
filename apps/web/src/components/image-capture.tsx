@@ -57,8 +57,8 @@ export function ImageCapture({ width = 50, children }: ImageCaptureProps) {
 	}, [handleCopyScreenshot]);
 
 	return (
-		<div data-slot="image-capture" ref={contentRef} className="w-full bg-background">
+		<section data-slot="image-capture" ref={contentRef} className="w-full bg-background">
 			{children}
-		</div>
+		</section>
 	);
 }

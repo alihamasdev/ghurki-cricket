@@ -1,6 +1,10 @@
 import { env } from "@ghurki-cricket/env/web";
 
 function getOgBaseUrl(): string {
+	if (env.VITE_SERVER_URL.startsWith("http://") || env.VITE_SERVER_URL.startsWith("https://")) {
+		return env.VITE_SERVER_URL;
+	}
+
 	if (typeof window !== "undefined") {
 		return `${window.location.origin}${env.VITE_SERVER_URL}`;
 	}

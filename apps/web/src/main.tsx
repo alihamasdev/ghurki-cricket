@@ -19,7 +19,7 @@ const router = createRouter({
 	defaultPendingComponent: () => {
 		return (
 			<div className="flex h-dvh w-full items-center justify-center">
-				<StumprIcon className="size-16 fill-primary" />
+				<StumprIcon className="size-16 text-primary" />
 			</div>
 		);
 	},

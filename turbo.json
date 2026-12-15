@@ -1,12 +1,18 @@
 {
 	"$schema": "https://v2-11-2.turborepo.dev/schema.json",
 	"ui": "tui",
-	"globalPassThroughEnv": ["DATABASE_URL"],
+	"globalPassThroughEnv": ["DATABASE_URL", "VITE_SERVER_URL"],
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["dist/**"]
+		},
+		"build:canary": {
+			"cache": false
+		},
+		"build:stable": {
+			"cache": false
 		},
 		"lint": {
 			"dependsOn": ["^lint"]
@@ -15,6 +21,10 @@
 			"dependsOn": ["^check-types"]
 		},
 		"dev": {
+			"cache": false,
+			"persistent": true
+		},
+		"dev:hmr": {
 			"cache": false,
 			"persistent": true
 		},

@@ -2,8 +2,7 @@ import { createEnv } from "@t3-oss/env-core";
 import { z } from "zod";
 
 const serverUrlSchema = z
-	.string()
-	.regex(/^\/(?!\/)/, "Use a same-origin path like /api")
+	.union([z.url(), z.string().regex(/^\/(?!\/)/, "Use a full URL or a same-origin path like /api")])
 	.transform((val) => val.replace(/\/+$/, ""))
 	.default("/api");
 

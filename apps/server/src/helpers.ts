@@ -1,4 +1,4 @@
-const ALLOWED_ORIGINS = ["http://localhost:3000"];
+const ALLOWED_ORIGINS = ["http://localhost:3000", "views://mainview"];
 
 export const isAllowedOrigin = (origin: string | undefined): boolean => {
 	if (!origin) return true;
