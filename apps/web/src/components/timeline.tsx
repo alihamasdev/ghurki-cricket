@@ -226,7 +226,7 @@ export function TimelineComposition({ timeline, title = "Timeline", unit = "runs
 							className={cn("absolute flex items-center justify-end gap-3 rounded-r-lg pr-3 shadow-xs", isSquare ? "left-6" : "left-12")}
 						>
 							<div
-								className="flex shrink-0 items-center justify-center overflow-hidden squircle bg-muted"
+								className="flex shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-muted"
 								style={{ width: avatarSize, height: avatarSize }}
 							>
 								<Img
@@ -301,7 +301,7 @@ export function Timeline({ title, unit = "runs", timeline }: TimelineProps) {
 	};
 
 	return (
-		<div className="relative overflow-hidden rounded-md border bg-background">
+		<div className="relative overflow-hidden rounded-xl border bg-background">
 			{import.meta.env.DEV && (
 				<div className="absolute top-3 right-3 z-10">
 					<ExportTimeline timeline={timeline} title={title} unit={unit} />

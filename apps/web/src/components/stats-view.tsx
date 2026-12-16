@@ -16,6 +16,7 @@ type StatsViewProps<TData extends RowData> = {
 	columns: ColumnDef<TData, any>[];
 	defaultSort?: { id: string; desc?: boolean };
 	className?: string;
+	loaderClassName?: string;
 	children?: React.ReactNode;
 };
 
@@ -44,6 +45,7 @@ export function StatsView<TData extends RowData>({
 	columns,
 	defaultSort,
 	className,
+	loaderClassName,
 	children,
 }: StatsViewProps<TData>) {
 	const { data, status, error } = useQuery(queryOptions);
@@ -53,9 +55,9 @@ export function StatsView<TData extends RowData>({
 	let content: React.ReactNode = null;
 
 	if (status === "pending") {
-		content = <DataTableLoader />;
+		content = <DataTableLoader className={loaderClassName} />;
 	} else if (status === "error") {
-		content = <DataTableError error={error?.message} />;
+		content = <DataTableError error={error?.message} className={loaderClassName} />;
 	} else if (data) {
 		content = (
 			<DataTable columns={columns} data={data} defaultSort={defaultSort} className={className}>

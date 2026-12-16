@@ -32,6 +32,7 @@ export const Route = createFileRoute("/stats/teams/")({
 				queryOptions={trpc.teams.listStats.queryOptions(search)}
 				columns={columns}
 				defaultSort={{ id: "series", desc: true }}
+				loaderClassName="h-93"
 			/>
 		);
 	},

@@ -172,7 +172,7 @@ export function ExportTimeline({ timeline, title, unit = "runs" }: ExportTimelin
 								onClick={() => setAspectRatio("16:9")}
 								disabled={isExporting}
 								className={cn(
-									"flex flex-col items-center justify-center squircle border p-3 text-xs transition-colors first:font-semibold",
+									"flex flex-col items-center justify-center rounded-2xl border p-3 text-xs transition-colors first:font-semibold",
 									aspectRatio === "16:9" ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted",
 								)}
 							>
@@ -185,7 +185,7 @@ export function ExportTimeline({ timeline, title, unit = "runs" }: ExportTimelin
 								onClick={() => setAspectRatio("1:1")}
 								disabled={isExporting}
 								className={cn(
-									"flex flex-col items-center justify-center squircle border p-3 text-xs transition-colors first:font-semibold",
+									"flex flex-col items-center justify-center rounded-2xl border p-3 text-xs transition-colors first:font-semibold",
 									aspectRatio === "1:1" ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted",
 								)}
 							>
@@ -208,7 +208,7 @@ export function ExportTimeline({ timeline, title, unit = "runs" }: ExportTimelin
 										onClick={() => setSpeed(s)}
 										disabled={isExporting}
 										className={cn(
-											"flex items-center justify-center squircle border p-2 text-xs font-medium transition-colors",
+											"flex items-center justify-center rounded-lg border p-2 text-xs font-medium transition-colors",
 											isSelected ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted",
 										)}
 									>

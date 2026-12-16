@@ -31,6 +31,7 @@ export const Route = createFileRoute("/stats/teams/lowest-score-defended")({
 				queryOptions={trpc.teams.lowestDefended.queryOptions(search)}
 				columns={columns}
 				defaultSort={{ id: "target", desc: false }}
+				loaderClassName="h-93"
 			/>
 		);
 	},

@@ -259,7 +259,7 @@ export function SidebarInset({ className, ...props }: React.ComponentProps<"main
 			data-slot="sidebar-inset"
 			className={cn(
 				"relative flex w-full flex-1 flex-col bg-background",
-				"md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:squircle md:peer-data-[variant=inset]:shadow-sm",
+				"md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-lg md:peer-data-[variant=inset]:shadow-sm",
 				className,
 			)}
 			{...props}
@@ -349,7 +349,7 @@ export function SidebarMenuItem({ className, ...props }: React.ComponentProps<"l
 
 const sidebarMenuButtonVariants = cva(
 	[
-		"peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden squircle p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
+		"peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-2xl p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
 		"data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground",
 		"hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground",
 		"data-open:hover:bg-sidebar-accent/50 data-open:hover:text-sidebar-accent-foreground",

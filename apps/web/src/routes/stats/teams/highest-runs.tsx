@@ -30,6 +30,7 @@ export const Route = createFileRoute("/stats/teams/highest-runs")({
 				queryOptions={trpc.teams.highestRuns.queryOptions(search)}
 				columns={columns}
 				defaultSort={{ id: "score", desc: true }}
+				loaderClassName="h-93"
 			/>
 		);
 	},

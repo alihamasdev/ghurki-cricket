@@ -98,7 +98,7 @@ export const teamsRouter = router({
 	 */
 	highestRuns: publicProcedure.input(teamRunsSchema).query(async ({ input }): Promise<TeamInningStat[]> => {
 		const inningsWhere = input?.overs ? { match: { overs: input.overs } } : {};
-		const isEach = input?.each !== false;
+		const isEach = input?.each === true;
 		const limit = input?.limit ?? 10;
 
 		const innings = await db.innings.findMany({
@@ -132,7 +132,7 @@ export const teamsRouter = router({
 	 */
 	lowestRuns: publicProcedure.input(teamRunsSchema).query(async ({ input }): Promise<TeamInningStat[]> => {
 		const inningsWhere = input?.overs ? { match: { overs: input.overs } } : {};
-		const isEach = input?.each !== false;
+		const isEach = input?.each === true;
 		const limit = input?.limit ?? 10;
 
 		const innings = await db.innings.findMany({
@@ -166,7 +166,7 @@ export const teamsRouter = router({
 	 */
 	highestChases: publicProcedure.input(teamRunsSchema).query(async ({ input }): Promise<TeamHighestChaseStat[]> => {
 		const overs = input?.overs ?? null;
-		const isEach = input?.each !== false;
+		const isEach = input?.each === true;
 		const limit = input?.limit ?? 10;
 
 		const query = isEach
@@ -263,7 +263,7 @@ export const teamsRouter = router({
 	 */
 	lowestDefended: publicProcedure.input(teamRunsSchema).query(async ({ input }): Promise<TeamLowestDefendedStat[]> => {
 		const overs = input?.overs ?? null;
-		const isEach = input?.each !== false;
+		const isEach = input?.each === true;
 		const limit = input?.limit ?? 10;
 
 		const query = isEach

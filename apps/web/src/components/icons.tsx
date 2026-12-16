@@ -68,6 +68,15 @@ export function TeamStatsIcon({ ...props }: React.ComponentProps<"svg">) {
 	);
 }
 
+export function EachTeamIcon({ ...props }: React.ComponentProps<"svg">) {
+	return (
+		<svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 16 16" fill="currentColor" {...props}>
+			<path d="M5.8 3.2 1.3 4.8v3.9c0 3 1.9 5.2 4.5 6.1 2.6-.9 4.5-3.1 4.5-6.1V4.8z" />
+			<path d="M6.4 2.4 10 1.2l4.5 1.6v3.9c0 2.6-1.4 4.7-3.6 5.7.4-1.1.6-2.3.6-3.7V4z" />
+		</svg>
+	);
+}
+
 export function PlayersIcon({ ...props }: React.ComponentProps<"svg">) {
 	return (
 		<svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 16 16" fill="currentColor" {...props}>

@@ -231,7 +231,9 @@ export function EditPlayerSheet({ player, onClose }: EditPlayerSheetProps) {
 						</div>
 
 						{formState.error && (
-							<p className="squircle border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{formState.error}</p>
+							<p className="rounded-2xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+								{formState.error}
+							</p>
 						)}
 
 						<div className="space-y-2">

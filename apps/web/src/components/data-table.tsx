@@ -71,7 +71,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
 
 	return (
 		<ImageCapture>
-			<div className={cn("overflow-hidden rounded-md border", className)}>
+			<div className={cn("overflow-hidden rounded-xl border", className)}>
 				{children}
 				<Table>
 					<TableHeader>

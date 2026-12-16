@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./logo.png" alt="Ghurki Cricket Logo" width="140" />
+  <img src="./logo.svg" alt="Ghurki Cricket Logo" width="140" />
 </p>
 
 <h1 align="center">Ghurki Cricket</h1>

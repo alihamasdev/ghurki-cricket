@@ -63,7 +63,7 @@ function HomeRoute() {
 	const allMatches = data?.pages.flatMap((page) => page.matches) ?? [];
 
 	if (allMatches.length === 0) {
-		return <div className="flex h-50 items-center justify-center squircle border text-sm text-muted-foreground">No results found</div>;
+		return <div className="flex h-50 items-center justify-center rounded-2xl border text-sm text-muted-foreground">No results found</div>;
 	}
 
 	const groupedMatches: Record<string, typeof allMatches> = {};

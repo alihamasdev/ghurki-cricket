@@ -20,6 +20,7 @@ export const Route = createFileRoute("/stats/teams/most-consecutive-wins")({
 				queryOptions={trpc.teams.consecutiveWins.queryOptions()}
 				columns={columns}
 				defaultSort={{ id: "wins", desc: true }}
+				loaderClassName="h-93"
 			/>
 		);
 	},

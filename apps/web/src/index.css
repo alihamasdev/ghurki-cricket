@@ -69,34 +69,42 @@
 	--color-chart-3: var(--chart-3);
 	--color-chart-4: var(--chart-4);
 	--color-chart-5: var(--chart-5);
+}
 
-	--radius-xs: calc(var(--radius) - 6px);
-	--radius-sm: calc(var(--radius) - 4px);
-	--radius-md: calc(var(--radius) - 2px);
-	--radius-lg: var(--radius);
-	--radius-xl: calc(var(--radius) + 4px);
-	--radius-2xl: calc(var(--radius) + 8px);
-	--radius-3xl: calc(var(--radius) + 12px);
-	--radius-4xl: calc(var(--radius) + 16px);
+@theme {
+	--radius-xs: 2px; /* 3px with squircle */
+	--radius-sm: 4px; /* 6px with squircle */
+	--radius-md: 6px; /* 9px with squircle */
+	--radius-lg: 8px; /* 12px with squircle */
+	--radius-xl: 12px; /* 18px with squircle */
+	--radius-2xl: 16px; /* 24px with squircle */
+	--radius-3xl: 20px; /* 30px with squircle */
+	--radius-4xl: 24px; /* 36px with squircle */
 }
 
 @layer base {
 	* {
 		@apply border-border outline-none;
 	}
+	@supports (corner-shape: squircle) {
+		:root {
+			--radius-xs: 3px;
+			--radius-sm: 6px;
+			--radius-md: 9px;
+			--radius-lg: 12px;
+			--radius-xl: 18px;
+			--radius-2xl: 24px;
+			--radius-3xl: 30px;
+			--radius-4xl: 36px;
+		}
+		*:not([class*="rounded-full"]) {
+			corner-shape: squircle;
+		}
+	}
 	body {
 		@apply bg-background font-sans text-foreground;
 	}
 	html {
 		@apply scroll-smooth font-sans;
-	}
-}
-
-@utility squircle {
-	border-radius: var(--radius, 0.5rem);
-
-	@supports (corner-shape: squircle) {
-		corner-shape: squircle;
-		border-radius: 28px;
 	}
 }

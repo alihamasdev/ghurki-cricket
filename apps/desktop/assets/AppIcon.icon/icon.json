@@ -1,7 +1,9 @@
 {
 	"fill-specializations": [
 		{
-			"value": "system-light"
+			"value": {
+				"solid": "display-p3:0.00000,0.47059,0.43529,1.00000"
+			}
 		},
 		{
 			"appearance": "dark",
@@ -20,16 +22,33 @@
 					],
 					"fill-specializations": [
 						{
-							"value": "system-dark"
+							"value": "system-light"
 						},
 						{
 							"appearance": "dark",
 							"value": "system-light"
+						},
+						{
+							"appearance": "tinted",
+							"value": "system-light"
 						}
 					],
-					"glass": false,
+					"glass-specializations": [
+						{
+							"value": false
+						},
+						{
+							"appearance": "tinted",
+							"value": false
+						}
+					],
+					"hidden": false,
 					"image-name": "logo.svg",
-					"name": "logo"
+					"name": "logo",
+					"position": {
+						"scale": 0.9,
+						"translation-in-points": [0, 0]
+					}
 				}
 			],
 			"name": "Assets",

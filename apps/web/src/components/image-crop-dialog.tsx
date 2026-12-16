@@ -116,7 +116,9 @@ export function ImageCropDialog({ open, imageSrc, onOpenChange, onCrop }: ImageC
 						</div>
 
 						{cropState.error && (
-							<p className="squircle border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{cropState.error}</p>
+							<p className="rounded-2xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+								{cropState.error}
+							</p>
 						)}
 					</div>
 				)}

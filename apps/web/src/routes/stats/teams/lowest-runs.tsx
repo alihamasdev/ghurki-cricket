@@ -30,6 +30,7 @@ export const Route = createFileRoute("/stats/teams/lowest-runs")({
 				queryOptions={trpc.teams.lowestRuns.queryOptions(search)}
 				columns={columns}
 				defaultSort={{ id: "score", desc: false }}
+				loaderClassName="h-93"
 			/>
 		);
 	},

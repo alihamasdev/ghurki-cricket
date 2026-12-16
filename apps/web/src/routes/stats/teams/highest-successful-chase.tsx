@@ -31,6 +31,7 @@ export const Route = createFileRoute("/stats/teams/highest-successful-chase")({
 				queryOptions={trpc.teams.highestChases.queryOptions(search)}
 				columns={columns}
 				defaultSort={{ id: "target", desc: true }}
+				loaderClassName="h-93"
 			/>
 		);
 	},

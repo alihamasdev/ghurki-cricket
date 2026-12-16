@@ -1,27 +1,24 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
+import { EachTeamIcon } from "@/components/icons";
+import { Toggle } from "@/components/ui/toggle";
 
 export function EachTeamFilter() {
 	const navigate = useNavigate();
 	const { each } = useSearch({ strict: false });
 
-	const isEach = each !== false;
+	const isEach = each === true;
 
 	return (
-		<div className="flex items-center gap-2">
-			<Switch
-				id="each-team"
-				checked={isEach}
-				onCheckedChange={(checked) => {
-					navigate({ to: ".", search: (prev) => ({ ...prev, each: checked ? undefined : false }) });
-				}}
-			/>
-			{/* oxlint-disable-next-line shadcn/no-restyle */}
-			<Label htmlFor="each-team" className="cursor-pointer text-sm font-medium select-none">
-				Each Team
-			</Label>
-		</div>
+		<Toggle
+			variant="outline"
+			pressed={isEach}
+			onPressedChange={(pressed) => {
+				navigate({ to: ".", search: (prev) => ({ ...prev, each: pressed ? true : undefined }) });
+			}}
+		>
+			<EachTeamIcon data-icon="inline-start" />
+			Each Team
+		</Toggle>
 	);
 }
