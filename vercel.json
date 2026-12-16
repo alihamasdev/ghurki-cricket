@@ -9,7 +9,7 @@
 			"buildCommand": "VITE_SERVER_URL=/api bun run build",
 			"rewrites": [
 				{
-					"source": "/(.*)",
+					"source": "/((?!@|src/|node_modules/|assets/|.*\\.[^/]+$).*)",
 					"destination": "/index.html"
 				}
 			]

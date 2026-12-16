@@ -41,10 +41,10 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 				<SidebarProvider>
 					<AppSidebar />
 					{/* oxlint-disable-next-line shadcn/no-restyle */}
-					<SidebarInset className="space-y-4 *:mx-4">
+					<SidebarInset className="space-y-4 px-4 py-3">
 						<Outlet />
 						{!isDesktop && (
-							<footer className="mx-0! mt-auto flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 text-xs text-muted-foreground">
+							<footer className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4 text-xs text-muted-foreground">
 								<p>&copy; {new Date().getFullYear()} Ghurki Cricket. All rights reserved.</p>
 								<nav aria-label="Legal" className="flex items-center gap-4">
 									<Link to="/privacy-policy" className="transition-colors hover:text-foreground">

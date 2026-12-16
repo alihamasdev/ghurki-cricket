@@ -5,13 +5,12 @@
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
+			"env": ["VITE_SERVER_URL"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["dist/**"]
 		},
-		"build:canary": {
-			"cache": false
-		},
-		"build:stable": {
+		"desktop#build": {
+			"dependsOn": ["^build", "web#build"],
 			"cache": false
 		},
 		"lint": {
@@ -24,7 +23,18 @@
 			"cache": false,
 			"persistent": true
 		},
+		"web#dev": {
+			"with": ["server#dev"],
+			"cache": false,
+			"persistent": true
+		},
 		"dev:hmr": {
+			"with": ["web#dev", "server#dev"],
+			"cache": false,
+			"persistent": true
+		},
+		"dev:native": {
+			"with": ["server#dev"],
 			"cache": false,
 			"persistent": true
 		},

@@ -6,9 +6,7 @@ const DEFAULT_ENVIRONMENT = "preview";
 const VALID_ENVIRONMENTS = new Set(["development", "preview", "production"]);
 const VERCEL_COMMAND = ["bunx", "vercel"] as const;
 const DEFAULT_FILES = ["apps/web/.env", "apps/server/.env"];
-const SKIP_KEYS = new Set(["NODE_ENV"]);
-
-const OVERRIDE_KEYS = new Map([["VITE_SERVER_URL", "/api"]]);
+const SKIP_KEYS = new Set(["NODE_ENV", "VITE_SERVER_URL"]);
 
 const args = process.argv.slice(2);
 const separatorIndex = args.indexOf("--");
@@ -50,7 +48,7 @@ for (const file of envFiles) {
 
 	for (const [key, value] of Object.entries(dotenv.parse(readFileSync(file, "utf8")))) {
 		if (SKIP_KEYS.has(key)) continue;
-		env.set(key, OVERRIDE_KEYS.get(key) ?? value);
+		env.set(key, value);
 	}
 }
 

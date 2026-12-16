@@ -199,7 +199,7 @@ export function EditPlayerSheet({ player, onClose }: EditPlayerSheetProps) {
 			formState.group !== player.group ||
 			pendingImage !== null);
 
-	const avatarSrc = pendingImage?.previewUrl ?? (player ? getPlayerImageUrl(player.name, "profile", "", player.avatar) : "");
+	const avatarSrc = pendingImage?.previewUrl ?? (player ? getPlayerImageUrl(player.name, "profile", undefined, player.avatar) : "");
 
 	if (!player) {
 		return null;

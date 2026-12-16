@@ -3,12 +3,9 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"build": "bun run --cwd ../web build && electrobun build",
-		"build:canary": "bun run --cwd ../web build && electrobun build --env=canary",
-		"build:stable": "bun run --cwd ../web build && electrobun build --env=stable",
+		"build": "electrobun build --env=stable",
 		"check-types": "electrobun prepare && tsc --noEmit",
-		"dev:hmr": "bun run --cwd ../web build && concurrently \"bun run hmr\" \"electrobun dev --watch\"",
-		"hmr": "turbo run dev -F web -F server --ui=stream",
+		"dev:hmr": "electrobun dev --watch",
 		"start": "bun run --cwd ../web build && electrobun dev"
 	},
 	"dependencies": {
@@ -16,7 +13,6 @@
 	},
 	"devDependencies": {
 		"@types/bun": "catalog:",
-		"concurrently": "^10.1.0",
 		"electrobun": "^2.0.8",
 		"typescript": "catalog:"
 	}

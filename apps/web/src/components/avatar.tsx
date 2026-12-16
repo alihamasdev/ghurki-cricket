@@ -35,7 +35,7 @@ type PlayerAvatarProps = React.ComponentProps<typeof Avatar> & {
 };
 
 export function PlayerAvatar({ name, variant = "avatar", version, ...props }: PlayerAvatarProps) {
-	const src = getPlayerImageUrl(name, variant, "", version);
+	const src = getPlayerImageUrl(name, variant, undefined, version);
 
 	return (
 		<Avatar size="sm" {...props} data-name={src}>

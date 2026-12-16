@@ -1,6 +1,8 @@
 export const DESKTOP_AUTH_REDIRECT_URL = "ghurki-cricket://auth/callback";
 export const DESKTOP_AUTH_CALLBACK_EVENT = "desktop-auth-callback";
 
+export type DesktopPlatform = "mac" | "windows";
+
 export type ElectrobunHostMessage = {
 	type: "open-external";
 	url: string;
@@ -22,12 +24,23 @@ const getElectrobunWindow = (): ElectrobunWindow | null => {
 	return win.__electrobun ? win : null;
 };
 
-export const isDesktopApp = (): boolean => {
-	return getElectrobunWindow() !== null;
-};
+export const isDesktopApp = (platform?: DesktopPlatform): boolean => {
+	const win = getElectrobunWindow();
 
-export const isMacDesktop = (): boolean => {
-	return getElectrobunWindow()?.__electrobunPlatform === "macos";
+	if (!win) {
+		return false;
+	}
+
+	if (!platform) {
+		return true;
+	}
+
+	switch (platform) {
+		case "mac":
+			return win.__electrobunPlatform === "macos";
+		case "windows":
+			return win.__electrobunPlatform === "windows";
+	}
 };
 
 export const openExternalUrl = (url: string): boolean => {

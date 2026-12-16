@@ -2,6 +2,10 @@ import type { ElectrobunConfig } from "electrobun";
 
 const webBuildDir = "../web/dist";
 
+const chromiumFlags = {
+	"disable-features": "LocalNetworkAccessChecks",
+};
+
 export default {
 	app: {
 		name: "Ghurki Cricket",
@@ -12,28 +16,34 @@ export default {
 	runtime: {
 		exitOnLastWindowClosed: true,
 	},
+	scripts: {
+		postPackage: "scripts/customize-dmg.ts",
+	},
 	build: {
 		mainProcess: "cottontail",
 		cottontail: {
 			entrypoint: "src/bun/index.ts",
 		},
 		copy: {
-			[webBuildDir]: "views/mainview",
+			[webBuildDir]: "views/ghurki-cricket",
 		},
 		watchIgnore: [`${webBuildDir}/**`],
 		mac: {
 			bundleCEF: true,
 			defaultRenderer: "cef",
+			chromiumFlags,
 			icons: "assets/AppIcon.icon",
 		},
 		linux: {
 			bundleCEF: true,
 			defaultRenderer: "cef",
+			chromiumFlags,
 			icon: "assets/icon.png",
 		},
 		win: {
 			bundleCEF: true,
 			defaultRenderer: "cef",
+			chromiumFlags,
 			icon: "assets/icon.png",
 		},
 	},
