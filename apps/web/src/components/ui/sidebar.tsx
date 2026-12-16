@@ -1,8 +1,8 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
+import { SidebarIcon } from "@ghurki-cricket/icons-react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { PanelLeftIcon } from "lucide-react";
 import { createContext, use, useEffect, useState, useCallback, useMemo } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -247,7 +247,7 @@ export function SidebarTrigger({ className, onClick, ...props }: React.Component
 			}}
 			{...props}
 		>
-			<PanelLeftIcon />
+			<SidebarIcon />
 			<span className="sr-only">Toggle Sidebar</span>
 		</Button>
 	);
@@ -301,7 +301,7 @@ export function SidebarGroupLabel({ className, render, ...props }: useRender.Com
 		props: mergeProps<"div">(
 			{
 				className: cn(
-					"flex h-8 shrink-0 items-center rounded-none px-2 text-xs text-sidebar-foreground/70 ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+					"flex h-8 shrink-0 items-center rounded-none px-2 text-xs text-sidebar-foreground/70 ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
 					className,
 				),
 			},
@@ -349,7 +349,7 @@ export function SidebarMenuItem({ className, ...props }: React.ComponentProps<"l
 
 const sidebarMenuButtonVariants = cva(
 	[
-		"peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-2xl p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
+		"peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-xl p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
 		"data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground",
 		"hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground",
 		"data-open:hover:bg-sidebar-accent/50 data-open:hover:text-sidebar-accent-foreground",

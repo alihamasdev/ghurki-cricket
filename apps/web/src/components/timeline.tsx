@@ -1,7 +1,7 @@
 import { type TimelineData } from "@ghurki-cricket/api/types";
+import { AlertIcon } from "@ghurki-cricket/icons-react";
 import { type ErrorFallback, Player } from "@remotion/player";
 import { cn } from "cn";
-import { AlertTriangleIcon } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { Img, prefetch, useCurrentFrame, useVideoConfig } from "remotion";
 
@@ -226,7 +226,7 @@ export function TimelineComposition({ timeline, title = "Timeline", unit = "runs
 							className={cn("absolute flex items-center justify-end gap-3 rounded-r-lg pr-3 shadow-xs", isSquare ? "left-6" : "left-12")}
 						>
 							<div
-								className="flex shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-muted"
+								className="flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-muted"
 								style={{ width: avatarSize, height: avatarSize }}
 							>
 								<Img
@@ -291,7 +291,7 @@ export function Timeline({ title, unit = "runs", timeline }: TimelineProps) {
 			<Empty>
 				<EmptyContent>
 					<EmptyMedia variant="icon">
-						<AlertTriangleIcon className="text-destructive" />
+						<AlertIcon className="text-destructive" />
 					</EmptyMedia>
 					<EmptyTitle>Failed to render timeline</EmptyTitle>
 					<EmptyDescription>{error?.message || "An unexpected error occurred while rendering the animation."}</EmptyDescription>

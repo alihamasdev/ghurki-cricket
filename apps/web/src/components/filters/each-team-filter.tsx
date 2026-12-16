@@ -1,6 +1,6 @@
+import { EachTeamIcon } from "@ghurki-cricket/icons-react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 
-import { EachTeamIcon } from "@/components/icons";
 import { Toggle } from "@/components/ui/toggle";
 
 export function EachTeamFilter() {

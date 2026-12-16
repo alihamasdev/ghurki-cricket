@@ -1,7 +1,7 @@
 import { groupSchema } from "@ghurki-cricket/api/schema";
+import { EllipsisIcon, PencilIcon, TrashIcon } from "@ghurki-cricket/icons-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { MoreVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { useState, useTransition } from "react";
 
 import { PlayerAvatar } from "@/components/avatar";
@@ -94,7 +94,7 @@ function PlayersRoute({ isAdmin }: { isAdmin: boolean }) {
 							<ItemActions>
 								<DropdownMenu>
 									<DropdownMenuTrigger render={<Button type="button" variant="ghost" size="icon-sm" />}>
-										<MoreVerticalIcon />
+										<EllipsisIcon />
 									</DropdownMenuTrigger>
 									<DropdownMenuContent>
 										<DropdownMenuItem onClick={() => setEditingPlayer(player)}>
@@ -102,7 +102,7 @@ function PlayersRoute({ isAdmin }: { isAdmin: boolean }) {
 											Edit
 										</DropdownMenuItem>
 										<DropdownMenuItem variant="destructive" onClick={() => handleDeletePlayer(player.name)}>
-											<Trash2Icon />
+											<TrashIcon />
 											Delete
 										</DropdownMenuItem>
 									</DropdownMenuContent>

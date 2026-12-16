@@ -1,6 +1,6 @@
 import { groupFilters, type GroupFilter as PlayerGroup } from "@ghurki-cricket/api/filters";
+import { CameraPlusIcon, UserIcon } from "@ghurki-cricket/icons-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { CameraIcon, UserIcon } from "lucide-react";
 import { useRef, useState, useTransition } from "react";
 
 import { getPlayerImageUrl } from "@/components/avatar";
@@ -224,14 +224,14 @@ export function EditPlayerSheet({ player, onClose }: EditPlayerSheetProps) {
 								</Avatar>
 								<div className="absolute -right-1 -bottom-1">
 									<Button type="button" size="icon-sm" disabled={isSaving} onClick={() => fileInputRef.current?.click()}>
-										<CameraIcon />
+										<CameraPlusIcon />
 									</Button>
 								</div>
 							</div>
 						</div>
 
 						{formState.error && (
-							<p className="rounded-2xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+							<p className="rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
 								{formState.error}
 							</p>
 						)}

@@ -8,30 +8,30 @@ import {
 	statSchema,
 } from "@ghurki-cricket/api/schema";
 import { type AuthUser } from "@ghurki-cricket/api/types";
-import { useQuery } from "@tanstack/react-query";
-import { Link, type LinkOptions, useLocation, useSearch } from "@tanstack/react-router";
-import { cn } from "cn";
-import { UserIcon } from "lucide-react";
-import { useTransition } from "react";
-import { type ZodType } from "zod";
-
 import {
 	BallIcon,
 	BatIcon,
 	CalendarIcon,
+	GhurkiCricketIcon,
 	GithubIcon,
 	MatchesIcon,
 	MedalIcon,
 	PlayersIcon,
-	StumprIcon,
+	PlayerVsPlayerIcon,
 	StumpsIcon,
 	TeamsIcon,
 	TeamStatsIcon,
-	WalletIcon,
 	TeamVsTeamIcon,
-	PlayerVsPlayerIcon,
+	UserIcon,
+	WalletIcon,
 	type Icon,
-} from "@/components/icons";
+} from "@ghurki-cricket/icons-react";
+import { useQuery } from "@tanstack/react-query";
+import { Link, type LinkOptions, useLocation, useSearch } from "@tanstack/react-router";
+import { cn } from "cn";
+import { useTransition } from "react";
+import { type ZodType } from "zod";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
 	Sidebar,
@@ -102,8 +102,18 @@ export function AppSidebar() {
 	return (
 		<Sidebar variant="inset" collapsible="icon">
 			<SidebarHeader>
-				<Link to="/" className={cn("flex items-center justify-center", state === "collapsed" && "size-8")}>
-					{state === "expanded" ? <h1 className="text-center text-xl font-semibold">Ghurki Cricket</h1> : <StumprIcon className="size-4" />}
+				<Link
+					to="/"
+					className={cn(
+						"flex items-center justify-center",
+						state === "collapsed" && "size-8 rounded-xl bg-primary text-primary-foreground",
+					)}
+				>
+					{state === "expanded" ? (
+						<h1 className="text-center text-xl font-semibold">Ghurki Cricket</h1>
+					) : (
+						<GhurkiCricketIcon className="size-4" />
+					)}
 				</Link>
 			</SidebarHeader>
 			<SidebarContent>

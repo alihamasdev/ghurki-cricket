@@ -1,5 +1,5 @@
+import { LogoutIcon, UserIcon } from "@ghurki-cricket/icons-react";
 import { createFileRoute } from "@tanstack/react-router";
-import { LogOutIcon, UserIcon } from "lucide-react";
 import { useTransition } from "react";
 
 import { PageLayout } from "@/components/page-layout";
@@ -54,7 +54,7 @@ export const Route = createFileRoute("/_auth/account")({
 					</CardContent>
 					<CardFooter>
 						<Button type="button" variant="destructive" size="sm" disabled={isSigningOut} onClick={handleSignOut}>
-							<LogOutIcon />
+							<LogoutIcon />
 							{isSigningOut ? "Signing out..." : "Sign out"}
 						</Button>
 					</CardFooter>

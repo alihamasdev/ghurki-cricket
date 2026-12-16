@@ -1,7 +1,7 @@
 import { type GroupFilter as GroupFilterType } from "@ghurki-cricket/api/filters";
+import { PlayersIcon } from "@ghurki-cricket/icons-react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 
-import { PlayersIcon } from "@/components/icons";
 import { FilterSheet } from "@/components/ui/filter-sheet";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 

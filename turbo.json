@@ -52,6 +52,9 @@
 		"db:studio": {
 			"cache": false,
 			"persistent": true
+		},
+		"icons:generate": {
+			"cache": false
 		}
 	}
 }

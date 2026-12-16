@@ -1,6 +1,17 @@
 {
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
-	"ignorePatterns": ["node_modules", "**/dist/", ".agents/", ".turbo/", ".vercel/", "tools/", "**/routeTree.gen.ts"],
+	"ignorePatterns": [
+		"node_modules",
+		"**/dist/",
+		".agents/",
+		".turbo/",
+		".vercel/",
+		"tools/",
+		"**/routeTree.gen.ts",
+		"packages/icons/src/icons/",
+		"packages/icons-react/src/icons/",
+		"packages/icons-react-native/src/icons/"
+	],
 	"plugins": ["react", "node", "typescript", "import", "react-perf", "unicorn", "promise", "oxc", "jsdoc"],
 	"jsPlugins": ["@shadcn/lint", "@tanstack/eslint-plugin-query", { "name": "anti-slop", "specifier": "./tools/oxlint/anti-slop/index.ts" }],
 	"categories": {

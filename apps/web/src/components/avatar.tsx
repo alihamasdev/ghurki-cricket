@@ -1,5 +1,5 @@
 import { env } from "@ghurki-cricket/env/web";
-import { ShieldIcon, UserIcon } from "lucide-react";
+import { ShieldIcon, UserIcon } from "@ghurki-cricket/icons-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 

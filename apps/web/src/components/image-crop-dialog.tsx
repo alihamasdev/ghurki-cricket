@@ -1,4 +1,4 @@
-import { ZoomInIcon, ZoomOutIcon } from "lucide-react";
+import { ZoomInIcon, ZoomOutIcon } from "@ghurki-cricket/icons-react";
 import { useCallback, useState, useTransition } from "react";
 import Cropper, { type Area, type Point } from "react-easy-crop";
 
@@ -116,7 +116,7 @@ export function ImageCropDialog({ open, imageSrc, onOpenChange, onCrop }: ImageC
 						</div>
 
 						{cropState.error && (
-							<p className="rounded-2xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+							<p className="rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
 								{cropState.error}
 							</p>
 						)}

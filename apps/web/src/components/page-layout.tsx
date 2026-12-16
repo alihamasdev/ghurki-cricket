@@ -1,4 +1,4 @@
-import { AlertTriangleIcon } from "lucide-react";
+import { AlertIcon } from "@ghurki-cricket/icons-react";
 
 import { Empty, EmptyContent, EmptyDescription, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -29,7 +29,7 @@ export function PageError({ error, ...props }: { error?: string } & React.Compon
 		<Empty {...props}>
 			<EmptyContent>
 				<EmptyMedia variant="icon">
-					<AlertTriangleIcon />
+					<AlertIcon />
 				</EmptyMedia>
 				<EmptyTitle>Something went wrong, please try again</EmptyTitle>
 				{error && <EmptyDescription>{error}</EmptyDescription>}

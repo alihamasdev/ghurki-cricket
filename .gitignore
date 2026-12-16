@@ -10,6 +10,9 @@ build
 
 # Generated files
 routeTree.gen.ts
+packages/icons/src/icons/
+packages/icons-react/src/icons/
+packages/icons-react-native/src/icons/
 local.db
 local.db-*
 

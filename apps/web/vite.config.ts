@@ -30,7 +30,7 @@ export default defineConfig({
 						{ name: "vendor-react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 30 },
 						{ name: "vendor-tanstack", test: /node_modules[\\/]@tanstack[\\/]/, priority: 25 },
 						{ name: "vendor-supabase", test: /node_modules[\\/]@supabase[\\/]/, priority: 20 },
-						{ name: "vendor-ui", test: /node_modules[\\/](@base-ui|lucide-react)[\\/]/, priority: 15 },
+						{ name: "vendor-ui", test: /node_modules[\\/]@base-ui[\\/]/, priority: 15 },
 						{ name: "vendor-remotion", test: /node_modules[\\/](remotion|@remotion)[\\/]/, priority: 15 },
 					],
 				},

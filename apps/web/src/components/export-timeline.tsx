@@ -1,8 +1,8 @@
 import type { TimelineData } from "@ghurki-cricket/api/types";
 import { env } from "@ghurki-cricket/env/web";
+import { DownloadIcon } from "@ghurki-cricket/icons-react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { cn } from "cn";
-import { DownloadIcon } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 
@@ -172,7 +172,7 @@ export function ExportTimeline({ timeline, title, unit = "runs" }: ExportTimelin
 								onClick={() => setAspectRatio("16:9")}
 								disabled={isExporting}
 								className={cn(
-									"flex flex-col items-center justify-center rounded-2xl border p-3 text-xs transition-colors first:font-semibold",
+									"flex flex-col items-center justify-center rounded-xl border p-3 text-xs transition-colors first:font-semibold",
 									aspectRatio === "16:9" ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted",
 								)}
 							>
@@ -185,7 +185,7 @@ export function ExportTimeline({ timeline, title, unit = "runs" }: ExportTimelin
 								onClick={() => setAspectRatio("1:1")}
 								disabled={isExporting}
 								className={cn(
-									"flex flex-col items-center justify-center rounded-2xl border p-3 text-xs transition-colors first:font-semibold",
+									"flex flex-col items-center justify-center rounded-xl border p-3 text-xs transition-colors first:font-semibold",
 									aspectRatio === "1:1" ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted",
 								)}
 							>

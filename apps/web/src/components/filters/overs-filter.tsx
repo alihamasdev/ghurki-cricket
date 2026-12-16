@@ -1,7 +1,7 @@
+import { BallIcon } from "@ghurki-cricket/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 
-import { BallIcon } from "@/components/icons";
 import { PageError } from "@/components/page-layout";
 import { FilterSheet } from "@/components/ui/filter-sheet";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";

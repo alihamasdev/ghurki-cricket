@@ -71,15 +71,15 @@ Built as an integrated monorepo using **Turborepo** and **Bun**, the workspace s
 
 ## Tech Stack
 
-| Layer                | Technologies                                                                                                                                                                                                                                   |
-| :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Monorepo & Build** | [Turborepo](https://turbo.build/), [Bun](https://bun.sh/) Workspaces, [Oxlint](https://oxc.rs/) & [Oxfmt](https://github.com/oxc-project/oxc), [Lefthook](https://lefthook.dev/)                                                               |
+| Layer                | Technologies                                                                                                                                                                                                                                          |
+| :------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Monorepo & Build** | [Turborepo](https://turbo.build/), [Bun](https://bun.sh/) Workspaces, [Oxlint](https://oxc.rs/) & [Oxfmt](https://github.com/oxc-project/oxc), [Lefthook](https://lefthook.dev/)                                                                      |
 | **Web Frontend**     | [React 19](https://react.dev/), [Vite 8](https://vite.dev/) (Rolldown), [TanStack Router](https://tanstack.com/router), [Tailwind CSS v4](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/) (Base UI), [Remotion](https://remotion.dev/) |
-| **Desktop App**      | [Electrobun](https://blackboard.sh/electrobun/) (Cottontail + CEF), macOS Icon Composer (`AppIcon.icon`), custom HFS+ DMG packager                                                                                                             |
-| **Mobile App**       | [React Native](https://reactnative.dev/), [Expo SDK 58](https://expo.dev/), [Expo Router](https://docs.expo.dev/router/introduction/), [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)                          |
-| **API Server**       | [Express 5](https://expressjs.com/), [tRPC v11](https://trpc.io/), [tsdown](https://tsdown.dev/), [Satori](https://github.com/vercel/satori) & Resvg WASM, [Helmet](https://helmetjs.github.io/), [CORS](https://github.com/expressjs/cors)    |
-| **Database & Auth**  | [PostgreSQL](https://www.postgresql.org/), [Prisma ORM](https://www.prisma.io/), [Supabase Auth](https://supabase.com/auth) & [Storage](https://supabase.com/storage)                                                                          |
-| **Configuration**    | [@t3-oss/env-core](https://env.t3.gg/) for runtime environment validation, [Zod](https://zod.dev/)                                                                                                                                             |
+| **Desktop App**      | [Electrobun](https://blackboard.sh/electrobun/) (Cottontail + CEF), macOS Icon Composer (`AppIcon.icon`), custom HFS+ DMG packager                                                                                                                    |
+| **Mobile App**       | [React Native](https://reactnative.dev/), [Expo SDK 58](https://expo.dev/), [Expo Router](https://docs.expo.dev/router/introduction/), [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)                                 |
+| **API Server**       | [Express 5](https://expressjs.com/), [tRPC v11](https://trpc.io/), [tsdown](https://tsdown.dev/), [Satori](https://github.com/vercel/satori) & Resvg WASM, [Helmet](https://helmetjs.github.io/), [CORS](https://github.com/expressjs/cors)           |
+| **Database & Auth**  | [PostgreSQL](https://www.postgresql.org/), [Prisma ORM](https://www.prisma.io/), [Supabase Auth](https://supabase.com/auth) & [Storage](https://supabase.com/storage)                                                                                 |
+| **Configuration**    | [@t3-oss/env-core](https://env.t3.gg/) for runtime environment validation, [Zod](https://zod.dev/)                                                                                                                                                    |
 
 ---
 
@@ -237,11 +237,11 @@ Environment variables are validated at runtime via `@ghurki-cricket/env` backed 
 
 ### Web Client (`apps/web/.env`)
 
-| Variable            | Description                                        | Example / Default                                                |
-| :------------------ | :------------------------------------------------- | :--------------------------------------------------------------- |
-| `VITE_SERVER_URL`   | Absolute URL or same-origin path to the API server | `/api` (web) / `https://stats.alihamas.pk/api` (desktop prod)    |
-| `VITE_SUPABASE_URL` | Supabase project URL for client auth               | `https://<project-ref>.supabase.co`                              |
-| `VITE_SUPABASE_KEY` | Supabase publishable/anon key for client auth      | `sb_publishable_...`                                             |
+| Variable            | Description                                        | Example / Default                                             |
+| :------------------ | :------------------------------------------------- | :------------------------------------------------------------ |
+| `VITE_SERVER_URL`   | Absolute URL or same-origin path to the API server | `/api` (web) / `https://stats.alihamas.pk/api` (desktop prod) |
+| `VITE_SUPABASE_URL` | Supabase project URL for client auth               | `https://<project-ref>.supabase.co`                           |
+| `VITE_SUPABASE_KEY` | Supabase publishable/anon key for client auth      | `sb_publishable_...`                                          |
 
 ### Mobile Client (`apps/native/.env`)
 
@@ -257,26 +257,26 @@ Environment variables are validated at runtime via `@ghurki-cricket/env` backed 
 
 Run these scripts from the repository root:
 
-| Command               | Action                                                              |
-| :-------------------- | :------------------------------------------------------------------ |
-| `bun run dev`         | Start workspaces in watch mode via Turborepo                        |
-| `bun run dev:web`     | Start the Vite web application alongside the Express API server     |
-| `bun run dev:desktop` | Start the Electrobun desktop app with HMR alongside web and server  |
-| `bun run dev:server`  | Start only the Express tRPC server                                  |
-| `bun run dev:native`  | Start the Expo development server alongside the Express API server  |
-| `bun run dev:vercel`  | Run the full Vercel Services stack locally (`vercel dev --local`)   |
-| `bun run build`       | Build all packages and applications for production                  |
-| `bun run check`       | Run Oxlint and Oxfmt across the codebase                            |
-| `bun run check-types` | Typecheck all monorepo workspaces                                   |
-| `bun run db:generate` | Generate the Prisma client in `packages/db`                         |
-| `bun run db:push`     | Synchronize database schema with the Prisma schema                  |
-| `bun run db:migrate`  | Apply pending database migrations                                   |
-| `bun run db:studio`   | Open Prisma Studio in the browser                                   |
-| `bun run env:prev`    | Sync local `.env` variables to Vercel preview environments          |
-| `bun run env:prod`    | Sync local `.env` variables to Vercel production environments       |
-| `bun run deploy:check`| Dry-run the production Vercel deployment (`vercel deploy --dry`)    |
-| `bun run deploy:prev` | Deploy a preview build using Vercel CLI                             |
-| `bun run deploy:prod` | Deploy directly to Vercel production                                |
+| Command                | Action                                                             |
+| :--------------------- | :----------------------------------------------------------------- |
+| `bun run dev`          | Start workspaces in watch mode via Turborepo                       |
+| `bun run dev:web`      | Start the Vite web application alongside the Express API server    |
+| `bun run dev:desktop`  | Start the Electrobun desktop app with HMR alongside web and server |
+| `bun run dev:server`   | Start only the Express tRPC server                                 |
+| `bun run dev:native`   | Start the Expo development server alongside the Express API server |
+| `bun run dev:vercel`   | Run the full Vercel Services stack locally (`vercel dev --local`)  |
+| `bun run build`        | Build all packages and applications for production                 |
+| `bun run check`        | Run Oxlint and Oxfmt across the codebase                           |
+| `bun run check-types`  | Typecheck all monorepo workspaces                                  |
+| `bun run db:generate`  | Generate the Prisma client in `packages/db`                        |
+| `bun run db:push`      | Synchronize database schema with the Prisma schema                 |
+| `bun run db:migrate`   | Apply pending database migrations                                  |
+| `bun run db:studio`    | Open Prisma Studio in the browser                                  |
+| `bun run env:prev`     | Sync local `.env` variables to Vercel preview environments         |
+| `bun run env:prod`     | Sync local `.env` variables to Vercel production environments      |
+| `bun run deploy:check` | Dry-run the production Vercel deployment (`vercel deploy --dry`)   |
+| `bun run deploy:prev`  | Deploy a preview build using Vercel CLI                            |
+| `bun run deploy:prod`  | Deploy directly to Vercel production                               |
 
 ---
 

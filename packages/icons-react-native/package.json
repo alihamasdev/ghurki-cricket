@@ -1,0 +1,26 @@
+{
+	"name": "@ghurki-cricket/icons-react-native",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@ghurki-cricket/icons": "workspace:*"
+	},
+	"devDependencies": {
+		"@ghurki-cricket/config": "workspace:*",
+		"@types/react": "catalog:",
+		"react": "catalog:",
+		"react-native-svg": "^15.15.4",
+		"typescript": "catalog:"
+	},
+	"peerDependencies": {
+		"react": "catalog:",
+		"react-native-svg": ">=15.0.0"
+	}
+}

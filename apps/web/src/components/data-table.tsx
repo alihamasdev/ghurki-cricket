@@ -1,3 +1,4 @@
+import { AlertIcon } from "@ghurki-cricket/icons-react";
 import {
 	type ColumnDef as CoreColumnDef,
 	type RowData,
@@ -10,7 +11,6 @@ import {
 	tableFeatures,
 	useTable,
 } from "@tanstack/react-table";
-import { AlertTriangleIcon } from "lucide-react";
 import { useState } from "react";
 
 import { ImageCapture } from "@/components/image-capture";
@@ -71,7 +71,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
 
 	return (
 		<ImageCapture>
-			<div className={cn("overflow-hidden rounded-xl border", className)}>
+			<div className={cn("overflow-hidden rounded-lg border", className)}>
 				{children}
 				<Table>
 					<TableHeader>
@@ -132,15 +132,15 @@ export function DataTable<TData extends RowData, TValue = unknown>({
 }
 
 export function DataTableLoader({ className, ...props }: React.ComponentProps<typeof Skeleton>) {
-	return <Skeleton className={cn("h-113", className)} {...props} />;
+	return <Skeleton className={cn("h-113 rounded-lg", className)} {...props} />;
 }
 
 export function DataTableError({ error, className, ...props }: { error?: string } & React.ComponentProps<typeof Empty>) {
 	return (
-		<Empty className={cn("h-113", className)} {...props}>
+		<Empty className={cn("h-113 rounded-lg", className)} {...props}>
 			<EmptyContent>
 				<EmptyMedia variant="icon">
-					<AlertTriangleIcon />
+					<AlertIcon />
 				</EmptyMedia>
 				<EmptyTitle>Something went wrong, please try again</EmptyTitle>
 				{error && <EmptyDescription>{error}</EmptyDescription>}
