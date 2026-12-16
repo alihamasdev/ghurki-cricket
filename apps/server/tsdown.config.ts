@@ -5,8 +5,10 @@ export default defineConfig({
 	format: "esm",
 	outDir: "./dist",
 	clean: true,
+	dts: false,
 	deps: {
 		alwaysBundle: [/.*/],
 		neverBundle: [/^@remotion\/.*/, /render-timeline/],
+		onlyBundle: false,
 	},
 });

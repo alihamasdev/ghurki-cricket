@@ -1,4 +1,4 @@
-import Electrobun, { ApplicationMenu, BrowserWindow, Screen, Updater, Utils } from "electrobun/main";
+import Electrobun, { ApplicationMenu, BrowserWindow, ContextMenu, Screen, Updater, Utils } from "electrobun/main";
 import { z } from "zod";
 
 const DEV_SERVER_PORT = 3000;
@@ -7,10 +7,17 @@ const DEV_SERVER_RETRIES = 10;
 const DEV_SERVER_RETRY_DELAY_MS = 250;
 const AUTH_CALLBACK_PREFIX = "ghurki-cricket://auth/callback";
 
-const hostMessageSchema = z.object({
-	type: z.literal("open-external"),
-	url: z.url().refine((value) => value.startsWith("http://") || value.startsWith("https://")),
-});
+const hostMessageSchema = z.discriminatedUnion("type", [
+	z.object({
+		type: z.literal("open-external"),
+		url: z.url().refine((value) => value.startsWith("http://") || value.startsWith("https://")),
+	}),
+	z.object({
+		type: z.literal("show-context-menu"),
+		isEditable: z.boolean(),
+		hasSelection: z.boolean(),
+	}),
+]);
 
 const hostMessageDetailSchema = z.union([
 	hostMessageSchema,
@@ -56,10 +63,11 @@ async function isDevServerReady(): Promise<boolean> {
 	return false;
 }
 
-async function getMainViewUrl(): Promise<string> {
-	const channel = await Updater.localInfo.channel();
+const channel = await Updater.localInfo.channel();
+const isDev = channel === "dev";
 
-	if (channel === "dev") {
+async function getMainViewUrl(): Promise<string> {
+	if (isDev) {
 		if (await isDevServerReady()) {
 			console.log(`HMR enabled: Using web dev server at ${DEV_SERVER_URL}`);
 
@@ -78,13 +86,38 @@ const { workArea } = Screen.getPrimaryDisplay();
 const RELOAD_PATH_STORAGE_KEY = "__ghurki_reload_path__";
 const SKIP_SPLASH_STORAGE_KEY = "__ghurki_skip_splash__";
 
+const productionGuards = [
+	`(() => {`,
+	`  window.addEventListener("contextmenu", (event) => {`,
+	`    event.preventDefault();`,
+	`    const target = event.target instanceof Element ? event.target : null;`,
+	`    const isEditable = Boolean(target && target.closest('input, textarea, [contenteditable=""], [contenteditable="true"]'));`,
+	`    const hasSelection = Boolean(window.getSelection()?.toString().trim());`,
+	`    if ((isEditable || hasSelection) && typeof window.__electrobunSendToHost === "function") {`,
+	`      window.__electrobunSendToHost({ type: "show-context-menu", isEditable, hasSelection });`,
+	`    }`,
+	`  }, true);`,
+	`  window.addEventListener("keydown", (event) => {`,
+	`    const key = event.key.toLowerCase();`,
+	`    const isMacDevTools = event.metaKey && event.altKey && (key === "i" || key === "j" || key === "c" || key === "u");`,
+	`    const isWinDevTools = event.ctrlKey && event.shiftKey && (key === "i" || key === "j" || key === "c");`,
+	`    if (event.key === "F12" || isMacDevTools || isWinDevTools) {`,
+	`      event.preventDefault();`,
+	`    }`,
+	`  }, true);`,
+	`})();`,
+].join("\n");
+
 const viewsPreload = [
 	`(() => {`,
 	`  const savedPath = sessionStorage.getItem(${JSON.stringify(RELOAD_PATH_STORAGE_KEY)});`,
 	`  sessionStorage.removeItem(${JSON.stringify(RELOAD_PATH_STORAGE_KEY)});`,
 	`  history.replaceState(null, "", savedPath || "/");`,
 	`})();`,
-].join("\n");
+	isDev ? "" : productionGuards,
+]
+	.filter(Boolean)
+	.join("\n");
 
 const mainWindow = new BrowserWindow({
 	title: "Ghurki Cricket",
@@ -189,7 +222,21 @@ Electrobun.events.on("host-message", (event: { data?: { detail?: unknown } }) =>
 		return;
 	}
 
-	Utils.openExternal(parsedEvent.data.data.detail.url);
+	const message = parsedEvent.data.data.detail;
+
+	switch (message.type) {
+		case "open-external":
+			Utils.openExternal(message.url);
+			break;
+		case "show-context-menu":
+			if (message.isEditable) {
+				ContextMenu.showContextMenu([{ role: "cut" }, { role: "copy" }, { role: "paste" }, { type: "separator" }, { role: "selectAll" }]);
+			} else if (message.hasSelection) {
+				ContextMenu.showContextMenu([{ role: "copy" }]);
+			}
+
+			break;
+	}
 });
 
 Electrobun.events.on("open-url", (event: { data?: { url?: string } }) => {

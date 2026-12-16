@@ -11,7 +11,10 @@ local.db-*
 .alchemy/
 .agents/
 .vscode/
-scripts/
-tools/
-supabase/
-logo.png
+/scripts/
+/tools/
+/supabase/
+apps/desktop/artifacts/
+apps/desktop/build/
+apps/desktop/.hutch/
+apps/desktop/.cottontail-tmp/

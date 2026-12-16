@@ -1,11 +1,9 @@
-import type { TimelineData } from "@ghurki-cricket/api/types";
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 import type { RowData } from "@tanstack/react-table";
 import type React from "react";
 
 import { DataTable, type ColumnDef, DataTableError, DataTableLoader } from "@/components/data-table";
 import { PageLayout } from "@/components/page-layout";
-import { Timeline } from "@/components/timeline";
 import { cn } from "@/lib/utils";
 
 type StatsViewProps<TData extends RowData> = {
@@ -20,7 +18,7 @@ type StatsViewProps<TData extends RowData> = {
 	children?: React.ReactNode;
 };
 
-function renderFilters(filters?: React.ReactElement[]) {
+export function renderStatsFilters(filters?: React.ReactElement[]) {
 	if (!filters || filters.length === 0) return undefined;
 
 	const colCount = Math.min(filters.length, 3);
@@ -50,7 +48,7 @@ export function StatsView<TData extends RowData>({
 }: StatsViewProps<TData>) {
 	const { data, status, error } = useQuery(queryOptions);
 
-	const header = headerRight ?? renderFilters(filters);
+	const header = headerRight ?? renderStatsFilters(filters);
 
 	let content: React.ReactNode = null;
 
@@ -64,37 +62,6 @@ export function StatsView<TData extends RowData>({
 				{children}
 			</DataTable>
 		);
-	}
-
-	return (
-		<PageLayout title={title} headerRight={header}>
-			{content}
-		</PageLayout>
-	);
-}
-
-type TimelineViewProps = {
-	title: string;
-	headerRight?: React.ReactNode;
-	filters?: React.ReactElement[];
-	queryOptions: UseQueryOptions<TimelineData, any, TimelineData, any>;
-	chartTitle?: string;
-	unit?: string;
-};
-
-export function TimelineView({ title, headerRight, filters, queryOptions, chartTitle = title, unit }: TimelineViewProps) {
-	const { data, status, error } = useQuery(queryOptions);
-
-	const header = headerRight ?? renderFilters(filters);
-
-	let content: React.ReactNode = null;
-
-	if (status === "pending") {
-		content = <DataTableLoader className="aspect-video h-auto" />;
-	} else if (status === "error") {
-		content = <DataTableError error={error?.message} />;
-	} else if (data) {
-		content = <Timeline title={chartTitle} unit={unit} timeline={data} />;
 	}
 
 	return (
