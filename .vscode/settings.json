@@ -13,6 +13,13 @@
 	"files.associations": {
 		"*.css": "tailwindcss"
 	},
+	"css.lint.validProperties": [
+		"corner-shape",
+		"corner-top-left-shape",
+		"corner-top-right-shape",
+		"corner-bottom-left-shape",
+		"corner-bottom-right-shape"
+	],
 	"oxc.lint.run": "onSave",
 	"npm.packageManager": "bun",
 	"js/ts.experimental.useTsgo": true,

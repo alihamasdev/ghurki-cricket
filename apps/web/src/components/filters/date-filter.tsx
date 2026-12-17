@@ -4,7 +4,7 @@ import { useQueries } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { PageError } from "@/components/page-layout";
+import { PageError } from "@/components/layout/page-layout";
 import { FilterSheet } from "@/components/ui/filter-sheet";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";

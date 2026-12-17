@@ -124,7 +124,7 @@ const mainWindow = new BrowserWindow({
 	url,
 	preload: url.startsWith("views://") ? viewsPreload : undefined,
 	titleBarStyle: "hiddenInset",
-	trafficLightOffset: { x: 16, y: 16 },
+	trafficLightOffset: { x: 8, y: 8 },
 	frame: {
 		x: workArea.x,
 		y: workArea.y,
@@ -132,6 +132,25 @@ const mainWindow = new BrowserWindow({
 		height: workArea.height,
 	},
 });
+
+let lastFullScreen: boolean | null = null;
+
+const syncFullScreenState = (force = false) => {
+	const isFullScreen = mainWindow.isFullScreen();
+
+	if (!force && isFullScreen === lastFullScreen) {
+		return;
+	}
+
+	lastFullScreen = isFullScreen;
+	mainWindow.webview.executeJavascript(
+		`window.__electrobunFullScreen = ${isFullScreen}; window.dispatchEvent(new CustomEvent("desktop-fullscreen-change", { detail: { isFullScreen: ${isFullScreen} } }));`,
+	);
+};
+
+mainWindow.on("resize", () => syncFullScreenState());
+
+mainWindow.webview.on("dom-ready", () => syncFullScreenState(true));
 
 const fullScreenAccelerator = process.platform === "darwin" ? "Control+Command+F" : "F11";
 

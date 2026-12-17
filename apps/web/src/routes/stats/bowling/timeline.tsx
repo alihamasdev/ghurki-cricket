@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { DateFilter } from "@/components/filters/date-filter";
 import { GroupFilter } from "@/components/filters/group-filter";
-import { TimelineView } from "@/components/timeline-view";
+import { TimelineView } from "@/components/layout/timeline-view";
 import { seo } from "@/lib/seo";
 import { trpc } from "@/utils/trpc";
 

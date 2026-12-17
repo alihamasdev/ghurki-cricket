@@ -124,10 +124,10 @@ export function ImageCropDialog({ open, imageSrc, onOpenChange, onCrop }: ImageC
 				)}
 
 				<DialogFooter>
-					<Button type="button" variant="outline" disabled={isCropping} onClick={() => handleOpenChange(false)}>
+					<Button variant="outline" disabled={isCropping} onClick={() => handleOpenChange(false)}>
 						Cancel
 					</Button>
-					<Button type="button" disabled={isCropping || !cropState.croppedAreaPixels} onClick={handleConfirm}>
+					<Button disabled={isCropping || !cropState.croppedAreaPixels} onClick={handleConfirm}>
 						{isCropping && <Spinner />}
 						{isCropping ? "Cropping..." : "Crop"}
 					</Button>

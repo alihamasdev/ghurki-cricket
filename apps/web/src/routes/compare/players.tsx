@@ -6,7 +6,7 @@ import { DataTableLoader, DataTableError } from "@/components/data-table";
 import { DateFilter } from "@/components/filters/date-filter";
 import { PlayerFilter } from "@/components/filters/player-filter";
 import { ImageCapture } from "@/components/image-capture";
-import { PageLayout } from "@/components/page-layout";
+import { PageLayout } from "@/components/layout/page-layout";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { seo } from "@/lib/seo";
 import { trpc } from "@/utils/trpc";

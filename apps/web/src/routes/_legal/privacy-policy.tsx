@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { PageLayout } from "@/components/page-layout";
+import { PageLayout } from "@/components/layout/page-layout";
 import { Separator } from "@/components/ui/separator";
 import { seo } from "@/lib/seo";
 

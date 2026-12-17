@@ -5,7 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { DataTable, type ColumnDef, DataTableError, DataTableLoader } from "@/components/data-table";
 import { DateFilter } from "@/components/filters/date-filter";
-import { PageLayout } from "@/components/page-layout";
+import { PageLayout } from "@/components/layout/page-layout";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { trpc } from "@/utils/trpc";

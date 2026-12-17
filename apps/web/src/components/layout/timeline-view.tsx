@@ -3,8 +3,8 @@ import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 import type React from "react";
 
 import { DataTableError, DataTableLoader } from "@/components/data-table";
-import { PageLayout } from "@/components/page-layout";
-import { renderStatsFilters } from "@/components/stats-view";
+import { PageLayout } from "@/components/layout/page-layout";
+import { renderStatsFilters } from "@/components/layout/stats-view";
 import { Timeline } from "@/components/timeline";
 
 type TimelineViewProps = {

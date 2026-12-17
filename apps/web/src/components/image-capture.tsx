@@ -1,5 +1,7 @@
 import { domToBlob } from "modern-screenshot";
-import { useCallback, useEffect, useRef } from "react";
+import { useRef } from "react";
+
+import { useKeyboardShortcut } from "@/hooks/use-keyboard-shortcut";
 
 type ImageCaptureProps = React.PropsWithChildren & {
 	width?: number;
@@ -8,7 +10,7 @@ type ImageCaptureProps = React.PropsWithChildren & {
 export function ImageCapture({ width = 50, children }: ImageCaptureProps) {
 	const contentRef = useRef<HTMLDivElement>(null);
 
-	const handleCopyScreenshot = useCallback(async () => {
+	const handleCopyScreenshot = async () => {
 		const node = contentRef.current;
 
 		if (!node) return;
@@ -39,22 +41,11 @@ export function ImageCapture({ width = 50, children }: ImageCaptureProps) {
 				child.style.borderRadius = originalRadius;
 			}
 		}
-	}, [width]);
+	};
 
-	useEffect(() => {
-		const handleKeyDown = (e: KeyboardEvent) => {
-			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-				e.preventDefault();
-				handleCopyScreenshot();
-			}
-		};
-
-		window.addEventListener("keydown", handleKeyDown);
-
-		return () => {
-			window.removeEventListener("keydown", handleKeyDown);
-		};
-	}, [handleCopyScreenshot]);
+	useKeyboardShortcut({ key: "k", shift: true }, () => {
+		void handleCopyScreenshot();
+	});
 
 	return (
 		<section data-slot="image-capture" ref={contentRef} className="w-full bg-background">

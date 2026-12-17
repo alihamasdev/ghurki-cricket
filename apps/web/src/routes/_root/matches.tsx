@@ -5,7 +5,7 @@ import { Fragment } from "react";
 
 import { DateFilter } from "@/components/filters/date-filter";
 import { OversFilter } from "@/components/filters/overs-filter";
-import { PageError, PageLayout } from "@/components/page-layout";
+import { PageError, PageLayout } from "@/components/layout/page-layout";
 import { Button } from "@/components/ui/button";
 import { Item, ItemContent, ItemDescription, ItemFooter, ItemTitle, ItemHeader } from "@/components/ui/item";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -48,9 +48,9 @@ function HomeRoute() {
 			<section key={i} className="space-y-2">
 				<Skeleton className="h-6 w-25" />
 				<div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-					<Skeleton className="h-24" />
-					<Skeleton className="h-24" />
-					<Skeleton className="h-24" />
+					<Skeleton className="h-30" />
+					<Skeleton className="h-30" />
+					<Skeleton className="h-30" />
 				</div>
 			</section>
 		));

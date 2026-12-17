@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { type ColumnDef } from "@/components/data-table";
 import { OversFilter } from "@/components/filters/overs-filter";
-import { StatsView } from "@/components/stats-view";
+import { StatsView } from "@/components/layout/stats-view";
 import { seo } from "@/lib/seo";
 import { trpc } from "@/utils/trpc";
 

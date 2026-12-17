@@ -6,7 +6,7 @@ import { PlayerCell } from "@/components/avatar";
 import { type ColumnDef } from "@/components/data-table";
 import { DateFilter } from "@/components/filters/date-filter";
 import { GroupFilter } from "@/components/filters/group-filter";
-import { StatsView } from "@/components/stats-view";
+import { StatsView } from "@/components/layout/stats-view";
 import { seo } from "@/lib/seo";
 import { trpc } from "@/utils/trpc";
 

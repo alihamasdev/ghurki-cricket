@@ -7,13 +7,10 @@ import {
 	overSchema,
 	statSchema,
 } from "@ghurki-cricket/api/schema";
-import { type AuthUser } from "@ghurki-cricket/api/types";
 import {
 	BallIcon,
 	BatIcon,
 	CalendarIcon,
-	GhurkiCricketIcon,
-	GithubIcon,
 	MatchesIcon,
 	MedalIcon,
 	PlayersIcon,
@@ -22,17 +19,12 @@ import {
 	TeamsIcon,
 	TeamStatsIcon,
 	TeamVsTeamIcon,
-	UserIcon,
 	WalletIcon,
 	type Icon,
 } from "@ghurki-cricket/icons-react";
-import { useQuery } from "@tanstack/react-query";
 import { Link, type LinkOptions, useLocation, useSearch } from "@tanstack/react-router";
-import { cn } from "cn";
-import { useTransition } from "react";
-import { type ZodType } from "zod";
+import type { ZodType } from "zod";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
 	Sidebar,
 	SidebarContent,
@@ -40,14 +32,12 @@ import {
 	SidebarGroup,
 	SidebarGroupContent,
 	SidebarGroupLabel,
-	SidebarHeader,
 	SidebarMenu,
 	SidebarMenuButton,
 	SidebarMenuItem,
 	useSidebar,
 } from "@/components/ui/sidebar";
-import { signIn } from "@/lib/supabase/auth";
-import { trpc } from "@/utils/trpc";
+import { isDesktopApp } from "@/lib/desktop";
 
 type SidebarItem = Array<{
 	name: string;
@@ -58,7 +48,6 @@ type SidebarItem = Array<{
 
 type SidebarList = Array<{
 	label?: string;
-	adminOnly?: boolean;
 	items: SidebarItem;
 }>;
 
@@ -92,36 +81,15 @@ export const sidebarList: SidebarList = [
 ];
 
 export function AppSidebar() {
-	const { state } = useSidebar();
 	const { pathname } = useLocation();
 	const search = useSearch({ strict: false });
-
-	const { data: user, isPending } = useQuery(trpc.auth.me.queryOptions());
-	const isAdmin = user?.role === "admin";
+	const { setOpenMobile } = useSidebar();
+	const isDesktop = isDesktopApp();
 
 	return (
 		<Sidebar variant="inset" collapsible="icon">
-			<SidebarHeader>
-				<Link
-					to="/"
-					className={cn(
-						"flex items-center justify-center",
-						state === "collapsed" && "size-8 rounded-xl bg-primary text-primary-foreground",
-					)}
-				>
-					{state === "expanded" ? (
-						<h1 className="text-center text-xl font-semibold">Ghurki Cricket</h1>
-					) : (
-						<GhurkiCricketIcon className="size-4" />
-					)}
-				</Link>
-			</SidebarHeader>
 			<SidebarContent>
-				{sidebarList.map(({ label, adminOnly, items }, index) => {
-					if (adminOnly && !isAdmin) {
-						return null;
-					}
-
+				{sidebarList.map(({ label, items }, index) => {
 					return (
 						<SidebarGroup key={index}>
 							{label && <SidebarGroupLabel>{label}</SidebarGroupLabel>}
@@ -141,9 +109,9 @@ export function AppSidebar() {
 													tooltip={name}
 													isActive={pathname.startsWith(href)}
 													render={
-														<Link to={href} search={itemSearch}>
+														<Link to={href} search={itemSearch} onClick={() => setOpenMobile(false)}>
 															<Icon />
-															{name}
+															<span>{name}</span>
 														</Link>
 													}
 												/>
@@ -156,62 +124,21 @@ export function AppSidebar() {
 					);
 				})}
 			</SidebarContent>
-			<SidebarFooter>
-				<SidebarMenu>
-					<SidebarMenuItem>
-						<AccountButton user={user} isPending={isPending} />
-					</SidebarMenuItem>
-				</SidebarMenu>
-			</SidebarFooter>
+			{!isDesktop && (
+				<SidebarFooter className="overflow-hidden">
+					<nav
+						aria-label="Legal"
+						className="flex items-center gap-4 px-2 text-xs whitespace-nowrap text-muted-foreground transition-opacity duration-200 ease-linear group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:opacity-0"
+					>
+						<Link to="/privacy-policy" className="truncate transition-colors hover:text-foreground" onClick={() => setOpenMobile(false)}>
+							Privacy Policy
+						</Link>
+						<Link to="/terms-of-service" className="truncate transition-colors hover:text-foreground" onClick={() => setOpenMobile(false)}>
+							Terms of Service
+						</Link>
+					</nav>
+				</SidebarFooter>
+			)}
 		</Sidebar>
-	);
-}
-
-type AccountButtonProps = {
-	user: AuthUser | null | undefined;
-	isPending: boolean;
-};
-
-function AccountButton({ user, isPending }: AccountButtonProps) {
-	const { pathname } = useLocation();
-	const [isPendingAuth, startTransition] = useTransition();
-
-	const handleSignIn = () => {
-		startTransition(async () => {
-			await signIn("github");
-		});
-	};
-
-	if (isPending) {
-		return;
-	}
-
-	if (!user) {
-		return (
-			<SidebarMenuButton tooltip="Sign in with GitHub" disabled={isPendingAuth} onClick={handleSignIn}>
-				<GithubIcon />
-				<span>{isPendingAuth ? "Signing in..." : "Sign in with GitHub"}</span>
-			</SidebarMenuButton>
-		);
-	}
-
-	return (
-		<SidebarMenuButton
-			size="lg"
-			tooltip="Account"
-			isActive={pathname.startsWith("/account")}
-			render={
-				<Link to="/account">
-					<Avatar>
-						{user.avatar && <AvatarImage src={user.avatar} alt={user.name ?? "User"} />}
-						<AvatarFallback className="size-1/2" render={<UserIcon />} />
-					</Avatar>
-					<div className="grid flex-1 text-left text-sm leading-tight">
-						<span className="truncate font-medium">{user.name}</span>
-						<span className="truncate text-xs">{user.email}</span>
-					</div>
-				</Link>
-			}
-		/>
 	);
 }

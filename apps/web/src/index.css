@@ -102,9 +102,12 @@
 		}
 	}
 	body {
-		@apply bg-background font-sans text-foreground;
+		@apply bg-sidebar font-sans text-foreground;
 	}
 	html {
 		@apply scroll-smooth font-sans;
+	}
+	#app {
+		@apply flex h-dvh w-full flex-col overflow-hidden;
 	}
 }

@@ -1,5 +1,8 @@
+import { useSyncExternalStore } from "react";
+
 export const DESKTOP_AUTH_REDIRECT_URL = "ghurki-cricket://auth/callback";
 export const DESKTOP_AUTH_CALLBACK_EVENT = "desktop-auth-callback";
+const DESKTOP_FULLSCREEN_CHANGE_EVENT = "desktop-fullscreen-change";
 
 export type DesktopPlatform = "mac" | "windows";
 
@@ -11,6 +14,7 @@ export type ElectrobunHostMessage = {
 type ElectrobunWindow = Window & {
 	__electrobun?: object;
 	__electrobunPlatform?: string;
+	__electrobunFullScreen?: boolean;
 	__electrobunSendToHost?: (message: ElectrobunHostMessage) => void;
 };
 
@@ -53,4 +57,20 @@ export const openExternalUrl = (url: string): boolean => {
 	sendToHost({ type: "open-external", url });
 
 	return true;
+};
+
+const subscribeFullScreen = (onChange: () => void) => {
+	window.addEventListener(DESKTOP_FULLSCREEN_CHANGE_EVENT, onChange);
+
+	return () => window.removeEventListener(DESKTOP_FULLSCREEN_CHANGE_EVENT, onChange);
+};
+
+const getFullScreenSnapshot = () => {
+	return Boolean(getElectrobunWindow()?.__electrobunFullScreen);
+};
+
+const getFullScreenServerSnapshot = () => false;
+
+export const useIsDesktopFullScreen = () => {
+	return useSyncExternalStore(subscribeFullScreen, getFullScreenSnapshot, getFullScreenServerSnapshot);
 };

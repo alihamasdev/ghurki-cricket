@@ -3,7 +3,7 @@ import type { RowData } from "@tanstack/react-table";
 import type React from "react";
 
 import { DataTable, type ColumnDef, DataTableError, DataTableLoader } from "@/components/data-table";
-import { PageLayout } from "@/components/page-layout";
+import { PageLayout } from "@/components/layout/page-layout";
 import { cn } from "@/lib/utils";
 
 type StatsViewProps<TData extends RowData> = {

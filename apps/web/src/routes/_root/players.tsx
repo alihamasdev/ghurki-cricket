@@ -7,7 +7,7 @@ import { useState, useTransition } from "react";
 import { PlayerAvatar } from "@/components/avatar";
 import { EditPlayerSheet, type EditablePlayer } from "@/components/edit-player-sheet";
 import { GroupFilter } from "@/components/filters/group-filter";
-import { PageError, PageLayout } from "@/components/page-layout";
+import { PageError, PageLayout } from "@/components/layout/page-layout";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
@@ -93,7 +93,7 @@ function PlayersRoute({ isAdmin }: { isAdmin: boolean }) {
 						{isAdmin && (
 							<ItemActions>
 								<DropdownMenu>
-									<DropdownMenuTrigger render={<Button type="button" variant="ghost" size="icon-sm" />}>
+									<DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" />}>
 										<EllipsisIcon />
 									</DropdownMenuTrigger>
 									<DropdownMenuContent>

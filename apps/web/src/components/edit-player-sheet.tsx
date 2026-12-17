@@ -223,7 +223,7 @@ export function EditPlayerSheet({ player, onClose }: EditPlayerSheetProps) {
 									<AvatarFallback className="size-1/2" render={<UserIcon />} />
 								</Avatar>
 								<div className="absolute -right-1 -bottom-1">
-									<Button type="button" size="icon-sm" disabled={isSaving} onClick={() => fileInputRef.current?.click()}>
+									<Button size="icon-sm" disabled={isSaving} onClick={() => fileInputRef.current?.click()}>
 										<CameraPlusIcon />
 									</Button>
 								</div>
@@ -262,7 +262,6 @@ export function EditPlayerSheet({ player, onClose }: EditPlayerSheetProps) {
 								{groupFilters.map((groupValue) => (
 									<Button
 										key={groupValue}
-										type="button"
 										variant={formState.group === groupValue ? "default" : "outline"}
 										onClick={() => setFormState((prev) => ({ ...prev, group: groupValue }))}
 									>
@@ -273,7 +272,7 @@ export function EditPlayerSheet({ player, onClose }: EditPlayerSheetProps) {
 						</div>
 
 						<div className="grid grid-cols-2 gap-2">
-							<Button type="button" variant="outline" disabled={isSaving} onClick={cleanupAndClose}>
+							<Button variant="outline" disabled={isSaving} onClick={cleanupAndClose}>
 								Cancel
 							</Button>
 							<Button type="submit" disabled={isSaving || !hasChanges}>

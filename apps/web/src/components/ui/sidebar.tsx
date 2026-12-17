@@ -3,19 +3,52 @@ import { useRender } from "@base-ui/react/use-render";
 import { SidebarIcon } from "@ghurki-cricket/icons-react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { createContext, use, useEffect, useState, useCallback, useMemo } from "react";
+import { createContext, use, useCallback, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useKeyboardShortcut } from "@/hooks/use-keyboard-shortcut";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-const SIDEBAR_COOKIE_NAME = "sidebar_state";
-const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
+const SIDEBAR_STORAGE_KEY = "sidebar_state";
+const SIDEBAR_EXPANDED_BREAKPOINT = 1024; // Tailwind `lg` (64rem)
 const SIDEBAR_WIDTH = "18rem";
 const SIDEBAR_WIDTH_MOBILE = "18rem";
 const SIDEBAR_WIDTH_ICON = "3rem";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
+
+const getStoredSidebarState = (): boolean | null => {
+	try {
+		const value = window.localStorage.getItem(SIDEBAR_STORAGE_KEY);
+
+		if (value === "true") {
+			return true;
+		}
+
+		if (value === "false") {
+			return false;
+		}
+	} catch {
+		// Ignore storage access errors in restricted environments.
+	}
+
+	return null;
+};
+
+const getInitialSidebarOpen = (defaultOpen?: boolean): boolean => {
+	const storedValue = getStoredSidebarState();
+
+	if (storedValue !== null) {
+		return storedValue;
+	}
+
+	if (defaultOpen !== undefined) {
+		return defaultOpen;
+	}
+
+	return window.innerWidth >= SIDEBAR_EXPANDED_BREAKPOINT;
+};
 
 const sidebarGapCollapsedVariants = {
 	sidebar: "group-data-[collapsible=icon]:w-(--sidebar-width-icon)",
@@ -52,24 +85,21 @@ export function useSidebar() {
 }
 
 export function SidebarProvider({
-	defaultOpen = true,
+	defaultOpen,
 	open: openProp,
 	onOpenChange: setOpenProp,
-	className,
-	style,
 	children,
-	...props
-}: React.ComponentProps<"div"> & {
+}: React.PropsWithChildren<{
 	defaultOpen?: boolean;
 	open?: boolean;
 	onOpenChange?: (open: boolean) => void;
-}) {
+}>) {
 	const isMobile = useIsMobile();
 	const [openMobile, setOpenMobile] = useState(false);
 
 	// This is the internal state of the sidebar.
 	// We use openProp and setOpenProp for control from outside the component.
-	const [_open, _setOpen] = useState(defaultOpen);
+	const [_open, _setOpen] = useState(() => getInitialSidebarOpen(defaultOpen));
 	const open = openProp ?? _open;
 
 	const setOpen = useCallback(
@@ -82,8 +112,11 @@ export function SidebarProvider({
 				_setOpen(openState);
 			}
 
-			// This sets the cookie to keep the sidebar state.
-			document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
+			try {
+				window.localStorage.setItem(SIDEBAR_STORAGE_KEY, String(openState));
+			} catch {
+				// Ignore storage access errors in restricted environments.
+			}
 		},
 		[setOpenProp, open],
 	);
@@ -93,19 +126,7 @@ export function SidebarProvider({
 		return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open);
 	}, [isMobile, setOpen, setOpenMobile]);
 
-	// Adds a keyboard shortcut to toggle the sidebar.
-	useEffect(() => {
-		const handleKeyDown = (event: KeyboardEvent) => {
-			if (event.key === SIDEBAR_KEYBOARD_SHORTCUT && (event.metaKey || event.ctrlKey)) {
-				event.preventDefault();
-				toggleSidebar();
-			}
-		};
-
-		window.addEventListener("keydown", handleKeyDown);
-
-		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [toggleSidebar]);
+	useKeyboardShortcut({ key: SIDEBAR_KEYBOARD_SHORTCUT }, toggleSidebar);
 
 	// We add a state so that we can do data-state="expanded" or "collapsed".
 	// This makes it easier to style the sidebar with Tailwind classes.
@@ -124,18 +145,23 @@ export function SidebarProvider({
 		[state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar],
 	);
 
+	return <SidebarContext.Provider value={contextValue}>{children}</SidebarContext.Provider>;
+}
+
+export function SidebarWrapper({ className, style, children, ...props }: React.ComponentProps<"div">) {
 	return (
-		<SidebarContext.Provider value={contextValue}>
-			<div
-				data-slot="sidebar-wrapper"
-				className={cn("group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar", className)}
-				// SAFETY: CSS custom properties are valid runtime inline styles on HTML elements.
-				style={{ "--sidebar-width": SIDEBAR_WIDTH, "--sidebar-width-icon": SIDEBAR_WIDTH_ICON, ...style } as React.CSSProperties}
-				{...props}
-			>
-				{children}
-			</div>
-		</SidebarContext.Provider>
+		<div
+			data-slot="sidebar-wrapper"
+			// SAFETY: CSS custom properties are valid runtime inline styles on HTML elements.
+			style={{ "--sidebar-width": SIDEBAR_WIDTH, "--sidebar-width-icon": SIDEBAR_WIDTH_ICON, ...style } as React.CSSProperties}
+			className={cn(
+				"group/sidebar-wrapper relative flex min-h-0 w-full flex-1 overflow-hidden has-data-[variant=inset]:bg-sidebar",
+				className,
+			)}
+			{...props}
+		>
+			{children}
+		</div>
 	);
 }
 
@@ -212,7 +238,7 @@ export function Sidebar({
 				data-slot="sidebar-container"
 				data-side={side}
 				className={cn(
-					"fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:-left-(--sidebar-width) data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:-right-(--sidebar-width) md:flex",
+					"absolute inset-y-0 z-10 hidden h-full w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:-left-(--sidebar-width) data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:-right-(--sidebar-width) md:flex",
 					// Adjust the padding for floating and inset variants.
 					sidebarContainerVariants[variant],
 					className,
@@ -258,7 +284,7 @@ export function SidebarInset({ className, ...props }: React.ComponentProps<"main
 		<main
 			data-slot="sidebar-inset"
 			className={cn(
-				"relative flex w-full flex-1 flex-col bg-background",
+				"relative flex min-h-0 w-full min-w-0 flex-1 flex-col overflow-y-auto bg-background",
 				"md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-lg md:peer-data-[variant=inset]:shadow-sm",
 				className,
 			)}
@@ -349,7 +375,7 @@ export function SidebarMenuItem({ className, ...props }: React.ComponentProps<"l
 
 const sidebarMenuButtonVariants = cva(
 	[
-		"peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-xl p-2 text-left text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
+		"peer/menu-button group/menu-button flex w-full items-center gap-2 overflow-hidden rounded-xl p-2 text-left text-sm whitespace-nowrap ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2!",
 		"data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground",
 		"hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground data-active:hover:bg-sidebar-primary data-active:hover:text-sidebar-primary-foreground",
 		"data-open:hover:bg-sidebar-accent/50 data-open:hover:text-sidebar-accent-foreground",

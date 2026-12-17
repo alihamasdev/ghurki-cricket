@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { TeamAvatar } from "@/components/avatar";
-import { PageError, PageLayout } from "@/components/page-layout";
+import { PageError, PageLayout } from "@/components/layout/page-layout";
 import { Item, ItemContent, ItemMedia, ItemTitle, ItemDescription } from "@/components/ui/item";
 import { Skeleton } from "@/components/ui/skeleton";
 import { seo } from "@/lib/seo";
