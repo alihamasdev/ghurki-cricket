@@ -97,11 +97,7 @@ if (!rootElement) {
 })();
 
 // Disable pinch-to-zoom gestures in the desktop shell so trackpad pinching doesn't zoom the app UI.
-(() => {
-	if (!isDesktopApp()) {
-		return;
-	}
-
+if (__IS_DESKTOP__ !== false && isDesktopApp()) {
 	const preventGesture = (event: Event) => {
 		event.preventDefault();
 	};
@@ -120,7 +116,7 @@ if (!rootElement) {
 	window.addEventListener("gesturestart", preventGesture, { passive: false });
 	window.addEventListener("gesturechange", preventGesture, { passive: false });
 	window.addEventListener("gestureend", preventGesture, { passive: false });
-})();
+}
 
 const root = createRoot(rootElement);
 
@@ -145,7 +141,7 @@ void (async () => {
 	await nextFrame();
 	await nextFrame();
 
-	if (isDesktopApp()) {
+	if (__IS_DESKTOP__ !== false && isDesktopApp()) {
 		const remaining = DESKTOP_SPLASH_MIN_MS - performance.now();
 
 		if (remaining > 0) {

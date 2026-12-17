@@ -28,19 +28,21 @@ import { signIn, signOut } from "@/lib/supabase/auth";
 import { trpc } from "@/utils/trpc";
 
 const isApplePlatform = () => {
-	if (isDesktopApp("mac")) {
-		return true;
-	}
+	if (__IS_DESKTOP__ !== false) {
+		if (isDesktopApp("mac")) {
+			return true;
+		}
 
-	if (isDesktopApp("windows")) {
-		return false;
+		if (isDesktopApp("windows")) {
+			return false;
+		}
 	}
 
 	return /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent);
 };
 
 export function Header() {
-	const isMacDesktop = isDesktopApp("mac");
+	const isMacDesktop = __IS_DESKTOP__ !== false && isDesktopApp("mac");
 	const isDesktopFullScreen = useIsDesktopFullScreen();
 	const showMacTrafficLights = isMacDesktop && !isDesktopFullScreen;
 	const searchShortcutLabel = isApplePlatform() ? "⌘ + K" : "Ctrl + K";

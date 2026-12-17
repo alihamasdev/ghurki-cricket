@@ -2,12 +2,19 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Plugin } from "vite";
 
-const SITE_NAME = "Ghurki Cricket";
-const SITE_ORIGIN = "https://stats.alihamas.pk";
+const DEFAULT_SITE_NAME = "Ghurki Cricket";
+const DEFAULT_SITE_ORIGIN = "https://stats.alihamas.pk";
 const DEFAULT_DESCRIPTION = "Comprehensive cricket stats, match scoring, and player management for Ghurki Cricket.";
 
 const ROUTE_PATTERN = /createFileRoute\(\s*["']([^"']+)["']\s*\)/;
 const SEO_PATTERN = /seo\(\s*["']([^"']+)["'](?:\s*,\s*["']([^"']+)["'])?\s*\)/;
+
+export type SeoOptions = {
+	siteName?: string;
+	siteOrigin?: string;
+	defaultDescription?: string;
+	routesDir?: string;
+};
 
 type RouteMeta = {
 	routePath: string;
@@ -49,7 +56,7 @@ async function collectTsxFiles(dir: string): Promise<string[]> {
 	return files;
 }
 
-async function extractRouteMeta(routesDir: string): Promise<RouteMeta[]> {
+async function extractRouteMeta(routesDir: string, defaultDescription: string): Promise<RouteMeta[]> {
 	const files = await collectTsxFiles(routesDir);
 	const results: RouteMeta[] = [];
 
@@ -71,17 +78,17 @@ async function extractRouteMeta(routesDir: string): Promise<RouteMeta[]> {
 		results.push({
 			routePath,
 			title: seoMatch[1].trim(),
-			description: seoMatch[2]?.trim() || DEFAULT_DESCRIPTION,
+			description: seoMatch[2]?.trim() || defaultDescription,
 		});
 	}
 
 	return results;
 }
 
-function injectRouteMeta(templateHtml: string, meta: RouteMeta): string {
-	const fullTitle = meta.title.includes(SITE_NAME) ? meta.title : `${meta.title} | ${SITE_NAME}`;
-	const pageUrl = `${SITE_ORIGIN}${meta.routePath}`;
-	const ogImageUrl = `${SITE_ORIGIN}/api/og?title=${encodeURIComponent(meta.title)}&description=${encodeURIComponent(meta.description)}`;
+function injectRouteMeta(templateHtml: string, meta: RouteMeta, siteName: string, siteOrigin: string): string {
+	const fullTitle = meta.title.includes(siteName) ? meta.title : `${meta.title} | ${siteName}`;
+	const pageUrl = `${siteOrigin}${meta.routePath}`;
+	const ogImageUrl = `${siteOrigin}/api/og?title=${encodeURIComponent(meta.title)}&description=${encodeURIComponent(meta.description)}`;
 
 	const escapedFullTitle = escapeHtml(fullTitle);
 	const escapedDesc = escapeHtml(meta.description);
@@ -101,7 +108,12 @@ function injectRouteMeta(templateHtml: string, meta: RouteMeta): string {
 		.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${escapedPageUrl}" />`);
 }
 
-export function seo(): Plugin {
+export function seo(options?: SeoOptions): Plugin {
+	const siteName = options?.siteName ?? DEFAULT_SITE_NAME;
+	const siteOrigin = options?.siteOrigin ?? DEFAULT_SITE_ORIGIN;
+	const defaultDescription = options?.defaultDescription ?? DEFAULT_DESCRIPTION;
+	const routesSubdir = options?.routesDir ?? "src/routes";
+
 	let rootDir = "";
 	let outDir = "dist";
 
@@ -114,13 +126,13 @@ export function seo(): Plugin {
 		},
 		async closeBundle() {
 			const distDir = path.resolve(rootDir, outDir);
-			const routesDir = path.resolve(rootDir, "src/routes");
+			const routesDir = path.resolve(rootDir, routesSubdir);
 			const templateHtml = await readFile(path.join(distDir, "index.html"), "utf8");
-			const routes = await extractRouteMeta(routesDir);
+			const routes = await extractRouteMeta(routesDir, defaultDescription);
 
 			await Promise.all(
 				routes.map(async (route) => {
-					const html = injectRouteMeta(templateHtml, route);
+					const html = injectRouteMeta(templateHtml, route, siteName, siteOrigin);
 					const targetDir = path.join(distDir, route.routePath.slice(1));
 					await mkdir(targetDir, { recursive: true });
 					await writeFile(path.join(targetDir, "index.html"), html, "utf8");

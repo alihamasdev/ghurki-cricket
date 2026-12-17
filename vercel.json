@@ -7,6 +7,7 @@
 			"framework": "vite",
 			"installCommand": "cd ../.. && bun install && bun run icons:generate",
 			"buildCommand": "VITE_SERVER_URL=/api bun run build",
+			"outputDirectory": "dist/web",
 			"rewrites": [
 				{
 					"source": "/((?!@|src/|node_modules/|assets/|.*\\.[^/]+$).*)",

@@ -15,7 +15,7 @@ const desktopAuthCallbackSchema = z.object({
  * and returns to the app via the `ghurki-cricket://auth/callback` URL scheme.
  */
 export async function signIn(provider: OAuthProvider = "github", options?: { redirectTo?: string }) {
-	if (isDesktopApp()) {
+	if (__IS_DESKTOP__ !== false && isDesktopApp()) {
 		const { data, error } = await auth.signInWithOAuth({
 			provider,
 			options: {
@@ -48,7 +48,7 @@ export async function signIn(provider: OAuthProvider = "github", options?: { red
 /**
  * Completes a Supabase OAuth callback received via custom desktop URL scheme.
  */
-export async function handleDesktopAuthCallback(callbackUrl: string): Promise<void> {
+async function handleDesktopAuthCallback(callbackUrl: string): Promise<void> {
 	const parsed = new URL(callbackUrl);
 	const code = parsed.searchParams.get("code");
 
@@ -111,29 +111,30 @@ export function onAuthStateChange(callback: () => void): () => void {
 		callback();
 	});
 
-	const handleDesktopCallback = (event: Event) => {
-		if (!(event instanceof CustomEvent)) {
-			return;
-		}
+	if (__IS_DESKTOP__ !== false && typeof window !== "undefined") {
+		const handleDesktopCallback = (event: Event) => {
+			if (!(event instanceof CustomEvent)) {
+				return;
+			}
 
-		const parsed = desktopAuthCallbackSchema.safeParse(event.detail);
+			const parsed = desktopAuthCallbackSchema.safeParse(event.detail);
 
-		if (parsed.success) {
-			void handleDesktopAuthCallback(parsed.data.url).catch((error) => {
-				console.error("Failed to complete desktop sign-in:", error);
-			});
-		}
-	};
+			if (parsed.success) {
+				void handleDesktopAuthCallback(parsed.data.url).catch((error) => {
+					console.error("Failed to complete desktop sign-in:", error);
+				});
+			}
+		};
 
-	if (typeof window !== "undefined") {
 		window.addEventListener(DESKTOP_AUTH_CALLBACK_EVENT, handleDesktopCallback);
+
+		return () => {
+			data.subscription.unsubscribe();
+			window.removeEventListener(DESKTOP_AUTH_CALLBACK_EVENT, handleDesktopCallback);
+		};
 	}
 
 	return () => {
 		data.subscription.unsubscribe();
-
-		if (typeof window !== "undefined") {
-			window.removeEventListener(DESKTOP_AUTH_CALLBACK_EVENT, handleDesktopCallback);
-		}
 	};
 }

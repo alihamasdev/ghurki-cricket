@@ -84,7 +84,7 @@ export function AppSidebar() {
 	const { pathname } = useLocation();
 	const search = useSearch({ strict: false });
 	const { setOpenMobile } = useSidebar();
-	const isDesktop = isDesktopApp();
+	const showLegalFooter = __IS_DESKTOP__ !== true && !isDesktopApp();
 
 	return (
 		<Sidebar variant="inset" collapsible="icon">
@@ -124,7 +124,7 @@ export function AppSidebar() {
 					);
 				})}
 			</SidebarContent>
-			{!isDesktop && (
+			{showLegalFooter && (
 				<SidebarFooter className="overflow-hidden">
 					<nav
 						aria-label="Legal"

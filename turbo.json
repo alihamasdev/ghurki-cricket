@@ -9,8 +9,14 @@
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["dist/**"]
 		},
+		"web#build:desktop": {
+			"dependsOn": ["^build"],
+			"env": ["VITE_SERVER_URL"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": ["dist/desktop/**"]
+		},
 		"desktop#build": {
-			"dependsOn": ["^build", "web#build"],
+			"dependsOn": ["^build", "web#build:desktop"],
 			"cache": false
 		},
 		"lint": {

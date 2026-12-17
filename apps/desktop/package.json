@@ -6,7 +6,7 @@
 		"build": "electrobun build --env=stable",
 		"check-types": "electrobun prepare && tsc --noEmit",
 		"dev:hmr": "electrobun dev --watch",
-		"start": "bun run --cwd ../web build && electrobun dev"
+		"start": "bun run --cwd ../web build:desktop && electrobun dev"
 	},
 	"dependencies": {
 		"zod": "catalog:"

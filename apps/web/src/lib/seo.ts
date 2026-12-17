@@ -15,9 +15,15 @@ function getOgBaseUrl(): string {
 export function seo(title?: string, description?: string) {
 	const siteName = "Ghurki Cricket";
 	const defaultDescription = "Comprehensive cricket stats, match scoring, and player management for Ghurki Cricket.";
-	const desc = description?.trim() || defaultDescription;
-
 	const fullTitle = title?.trim() ? (title.includes(siteName) ? title.trim() : `${title.trim()} | ${siteName}`) : siteName;
+
+	if (__IS_DESKTOP__ === true) {
+		return {
+			meta: [{ title: fullTitle }],
+		};
+	}
+
+	const desc = description?.trim() || defaultDescription;
 
 	const imageTitle = title?.trim() || siteName;
 	const ogImageUrl = `${getOgBaseUrl()}/og?title=${encodeURIComponent(imageTitle)}&description=${encodeURIComponent(desc)}`;

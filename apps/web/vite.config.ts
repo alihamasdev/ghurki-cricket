@@ -1,65 +1,41 @@
-import { seo } from "@ghurki-cricket/seo";
+import { analytics, seo } from "@ghurki-cricket/vite-plugins";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
+import path from "node:path";
 import { defineConfig } from "vite";
 
-export default defineConfig({
-	server: {
-		port: 3000,
-		host: true,
-		proxy: {
-			"^/players/.*\\.webp(\\?.*)?$": {
-				target: "http://localhost:8000",
-				changeOrigin: true,
-			},
-			"^/api(/.*)?$": {
-				target: "http://localhost:8000",
-				changeOrigin: true,
-			},
+import { sharedBuildConfig, sharedServerConfig } from "./vite.shared.ts";
+
+export default defineConfig(({ command }) => {
+	const isWebBuild = command === "build";
+
+	return {
+		define: {
+			__IS_DESKTOP__: isWebBuild ? "false" : "null",
 		},
-	},
-	resolve: {
-		tsconfigPaths: true,
-	},
-	build: {
-		rolldownOptions: {
-			output: {
-				codeSplitting: {
-					groups: [
-						{ name: "vendor-react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 30 },
-						{ name: "vendor-tanstack", test: /node_modules[\\/]@tanstack[\\/]/, priority: 25 },
-						{ name: "vendor-supabase", test: /node_modules[\\/]@supabase[\\/]/, priority: 20 },
-						{ name: "vendor-ui", test: /node_modules[\\/]@base-ui[\\/]/, priority: 15 },
-						{ name: "vendor-remotion", test: /node_modules[\\/](remotion|@remotion)[\\/]/, priority: 15 },
-					],
-				},
-			},
+		server: sharedServerConfig,
+		resolve: {
+			tsconfigPaths: true,
+			alias: isWebBuild
+				? [
+						{
+							find: /^@\/lib\/desktop$/,
+							replacement: path.resolve(import.meta.dirname, "src/lib/desktop/web.ts"),
+						},
+					]
+				: undefined,
 		},
-	},
-	plugins: [
-		tailwindcss(),
-		tanstackRouter({ target: "react", autoCodeSplitting: true }),
-		react(),
-		seo(),
-		{
-			name: "google-analytics",
-			apply: "build",
-			transformIndexHtml() {
-				return [
-					{
-						tag: "script",
-						injectTo: "head",
-						attrs: { async: true, src: "https://www.googletagmanager.com/gtag/js?id=G-M5LYMCJYDX" },
-					},
-					{
-						tag: "script",
-						injectTo: "head",
-						children:
-							'window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag("js", new Date());\ngtag("config", "G-M5LYMCJYDX");',
-					},
-				];
-			},
+		build: {
+			...sharedBuildConfig,
+			outDir: "dist/web",
 		},
-	],
+		plugins: [
+			tailwindcss(),
+			tanstackRouter({ target: "react", autoCodeSplitting: true }),
+			react(),
+			seo(),
+			analytics({ id: "G-M5LYMCJYDX" }),
+		],
+	};
 });

@@ -1,6 +1,6 @@
 import type { ElectrobunConfig } from "electrobun";
 
-const webBuildDir = "../web/dist";
+const webBuildDir = "../web/dist/desktop";
 
 const chromiumFlags = {
 	"disable-features": "LocalNetworkAccessChecks",
