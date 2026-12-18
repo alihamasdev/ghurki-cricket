@@ -7,6 +7,7 @@ import { DateFilter } from "@/components/filters/date-filter";
 import { OversFilter } from "@/components/filters/overs-filter";
 import { ImageCapture } from "@/components/image-capture";
 import { PageLayout } from "@/components/layout/page-layout";
+import { renderStatsFilters } from "@/components/layout/stats-view";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { seo } from "@/lib/seo";
 import { trpc } from "@/utils/trpc";
@@ -28,12 +29,7 @@ export const Route = createFileRoute("/compare/teams")({
 		return (
 			<PageLayout
 				title="Team vs Team"
-				headerRight={
-					<div className="flex gap-2 sm:justify-end">
-						<OversFilter />
-						<DateFilter hasAllTime={false} hasYears={false} />
-					</div>
-				}
+				headerRight={renderStatsFilters([<OversFilter key="overs" />, <DateFilter key="date" hasAllTime={false} hasYears={false} />])}
 			>
 				<TeamCompareRoute />
 			</PageLayout>

@@ -3,7 +3,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { SidebarIcon } from "@ghurki-cricket/icons-react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
-import { createContext, use, useCallback, useMemo, useState } from "react";
+import { createContext, use, useCallback, useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -37,6 +37,10 @@ const getStoredSidebarState = (): boolean | null => {
 };
 
 const getInitialSidebarOpen = (defaultOpen?: boolean): boolean => {
+	if (window.innerWidth < SIDEBAR_EXPANDED_BREAKPOINT) {
+		return false;
+	}
+
 	const storedValue = getStoredSidebarState();
 
 	if (storedValue !== null) {
@@ -47,7 +51,7 @@ const getInitialSidebarOpen = (defaultOpen?: boolean): boolean => {
 		return defaultOpen;
 	}
 
-	return window.innerWidth >= SIDEBAR_EXPANDED_BREAKPOINT;
+	return true;
 };
 
 const sidebarGapCollapsedVariants = {
@@ -120,6 +124,29 @@ export function SidebarProvider({
 		},
 		[setOpenProp, open],
 	);
+
+	useEffect(() => {
+		if (openProp !== undefined) {
+			return;
+		}
+
+		const mql = window.matchMedia(`(min-width: ${SIDEBAR_EXPANDED_BREAKPOINT}px)`);
+
+		const onChange = () => {
+			if (!mql.matches) {
+				_setOpen(false);
+
+				return;
+			}
+
+			const storedValue = getStoredSidebarState();
+			_setOpen(storedValue ?? defaultOpen ?? true);
+		};
+
+		mql.addEventListener("change", onChange);
+
+		return () => mql.removeEventListener("change", onChange);
+	}, [defaultOpen, openProp]);
 
 	// Helper to toggle the sidebar.
 	const toggleSidebar = useCallback(() => {

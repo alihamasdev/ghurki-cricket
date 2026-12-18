@@ -29,7 +29,7 @@ import { trpc } from "@/utils/trpc";
 
 const isApplePlatform = () => {
 	if (__IS_DESKTOP__ !== false) {
-		if (isDesktopApp("mac")) {
+		if (isDesktopApp("macos")) {
 			return true;
 		}
 
@@ -42,7 +42,7 @@ const isApplePlatform = () => {
 };
 
 export function Header() {
-	const isMacDesktop = __IS_DESKTOP__ !== false && isDesktopApp("mac");
+	const isMacDesktop = __IS_DESKTOP__ !== false && isDesktopApp("macos");
 	const isDesktopFullScreen = useIsDesktopFullScreen();
 	const showMacTrafficLights = isMacDesktop && !isDesktopFullScreen;
 	const searchShortcutLabel = isApplePlatform() ? "⌘ + K" : "Ctrl + K";
@@ -66,8 +66,8 @@ export function Header() {
 				</Link>
 			</div>
 
-			<div className="absolute top-2 left-1/2 hidden -translate-x-1/2 items-center justify-center sm:flex">
-				<Button variant="outline" aria-label="Search" className="w-64 justify-between md:w-80" onClick={() => setSearchOpen(true)}>
+			<div className="absolute top-2 left-1/2 hidden -translate-x-1/2 items-center justify-center lg:flex">
+				<Button variant="outline" className="w-80 justify-between" onClick={() => setSearchOpen(true)}>
 					<span className="flex items-center gap-2 text-muted-foreground">
 						<SearchIcon />
 						<span>Search...</span>
@@ -77,7 +77,7 @@ export function Header() {
 			</div>
 
 			<div className="flex flex-1 items-center justify-end gap-2">
-				<Button variant="ghost" size="icon" aria-label="Search" className="sm:hidden" onClick={() => setSearchOpen(true)}>
+				<Button variant="ghost" size="icon" aria-label="Search" className="lg:hidden" onClick={() => setSearchOpen(true)}>
 					<SearchIcon />
 				</Button>
 				<AccountDropdown user={user} isPending={isPending} />

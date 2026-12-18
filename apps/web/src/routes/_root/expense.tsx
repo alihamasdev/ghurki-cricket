@@ -6,6 +6,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DataTable, type ColumnDef, DataTableError, DataTableLoader } from "@/components/data-table";
 import { DateFilter } from "@/components/filters/date-filter";
 import { PageLayout } from "@/components/layout/page-layout";
+import { renderStatsFilters } from "@/components/layout/stats-view";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { trpc } from "@/utils/trpc";
@@ -23,11 +24,7 @@ export const Route = createFileRoute("/_root/expense")({
 		return (
 			<PageLayout
 				title="Expense"
-				headerRight={
-					<div className="flex sm:justify-end">
-						<DateFilter hasStats={false} hasRivalries={false} hasDates={false} />
-					</div>
-				}
+				headerRight={renderStatsFilters([<DateFilter key="date" hasStats={false} hasRivalries={false} hasDates={false} />])}
 			>
 				<ExpenseRoute />
 			</PageLayout>

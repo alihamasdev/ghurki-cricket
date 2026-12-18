@@ -1,6 +1,6 @@
 import { env } from "@ghurki-cricket/env/web";
 
-function getOgBaseUrl(): string {
+const getOgBaseUrl = () => {
 	if (env.VITE_SERVER_URL.startsWith("http://") || env.VITE_SERVER_URL.startsWith("https://")) {
 		return env.VITE_SERVER_URL;
 	}
@@ -10,7 +10,7 @@ function getOgBaseUrl(): string {
 	}
 
 	return `https://stats.alihamas.pk${env.VITE_SERVER_URL}`;
-}
+};
 
 export function seo(title?: string, description?: string) {
 	const siteName = "Ghurki Cricket";

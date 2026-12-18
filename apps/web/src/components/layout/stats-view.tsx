@@ -18,16 +18,27 @@ type StatsViewProps<TData extends RowData> = {
 	children?: React.ReactNode;
 };
 
+const getFilterGridColsClass = (count: number): string => {
+	switch (count) {
+		case 1:
+			return "grid-cols-1";
+		case 2:
+		case 4:
+			return "grid-cols-2";
+		default:
+			return "grid-cols-3";
+	}
+};
+
 export function renderStatsFilters(filters?: React.ReactElement[]) {
 	if (!filters || filters.length === 0) return undefined;
 
-	const colCount = Math.min(filters.length, 3);
-	const gridColsClass = colCount === 1 ? "grid-cols-1" : colCount === 2 ? "grid-cols-2" : "grid-cols-3";
+	const gridColsClass = getFilterGridColsClass(filters.length);
 
 	return (
-		<div className={cn("grid gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end", gridColsClass)}>
+		<div className={cn("grid w-full gap-2 md:flex md:w-auto md:flex-wrap md:items-center md:justify-end", gridColsClass)}>
 			{filters.map((filter, index) => (
-				<div key={filter.key ?? index} className="w-full *:w-full sm:w-auto sm:*:w-auto">
+				<div key={filter.key ?? index} className="w-full *:w-full md:w-auto md:*:w-auto">
 					{filter}
 				</div>
 			))}

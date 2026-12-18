@@ -1,4 +1,4 @@
-import { storage } from "./index";
+import { storage } from "@/lib/supabase";
 
 const PLAYERS_BUCKET = "players";
 

@@ -11,8 +11,8 @@ type PageLayoutProps = React.PropsWithChildren<{
 export function PageLayout({ title, headerRight, children }: PageLayoutProps) {
 	return (
 		<>
-			<header className="grid grid-cols-1 gap-3 md:grid-cols-2">
-				<div className="flex items-center gap-3">
+			<header className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+				<div className="flex shrink-0 items-center gap-3">
 					<h1 className="text-lg font-semibold sm:text-xl sm:leading-9">{title}</h1>
 				</div>
 				{headerRight}

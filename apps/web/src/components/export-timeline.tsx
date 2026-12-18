@@ -153,7 +153,7 @@ export function ExportTimeline({ timeline, title, unit = "runs" }: ExportTimelin
 		<Sheet open={open} onOpenChange={setOpen}>
 			<SheetTrigger
 				render={
-					<Button variant="secondary" disabled={isExporting} aria-label="Export Video">
+					<Button variant="secondary" disabled={isExporting}>
 						{isExporting ? <Spinner /> : <DownloadIcon />}
 					</Button>
 				}

@@ -7,6 +7,7 @@ import { DateFilter } from "@/components/filters/date-filter";
 import { PlayerFilter } from "@/components/filters/player-filter";
 import { ImageCapture } from "@/components/image-capture";
 import { PageLayout } from "@/components/layout/page-layout";
+import { renderStatsFilters } from "@/components/layout/stats-view";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { seo } from "@/lib/seo";
 import { trpc } from "@/utils/trpc";
@@ -50,13 +51,11 @@ export const Route = createFileRoute("/compare/players")({
 		return (
 			<PageLayout
 				title="Player vs Player"
-				headerRight={
-					<div className="flex gap-2 sm:justify-end">
-						<PlayerFilter param="player1" label="Player 1" />
-						<PlayerFilter param="player2" label="Player 2" />
-						<DateFilter hasYears={false} hasDates={false} />
-					</div>
-				}
+				headerRight={renderStatsFilters([
+					<PlayerFilter key="player1" param="player1" label="Player 1" />,
+					<PlayerFilter key="player2" param="player2" label="Player 2" />,
+					<DateFilter key="date" hasYears={false} hasDates={false} />,
+				])}
 			>
 				<PlayerCompareRoute />
 			</PageLayout>

@@ -6,6 +6,7 @@ import { Fragment } from "react";
 import { DateFilter } from "@/components/filters/date-filter";
 import { OversFilter } from "@/components/filters/overs-filter";
 import { PageError, PageLayout } from "@/components/layout/page-layout";
+import { renderStatsFilters } from "@/components/layout/stats-view";
 import { Button } from "@/components/ui/button";
 import { Item, ItemContent, ItemDescription, ItemFooter, ItemTitle, ItemHeader } from "@/components/ui/item";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -18,15 +19,7 @@ export const Route = createFileRoute("/_root/matches")({
 	head: () => seo("Matches", "Browse all cricket matches, scores, dates, and match results for Ghurki Cricket."),
 	component: () => {
 		return (
-			<PageLayout
-				title="Matches"
-				headerRight={
-					<div className="flex gap-2 sm:justify-end">
-						<OversFilter />
-						<DateFilter />
-					</div>
-				}
-			>
+			<PageLayout title="Matches" headerRight={renderStatsFilters([<OversFilter key="overs" />, <DateFilter key="date" />])}>
 				<HomeRoute />
 			</PageLayout>
 		);

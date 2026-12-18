@@ -8,6 +8,7 @@ import { PlayerAvatar } from "@/components/avatar";
 import { EditPlayerSheet, type EditablePlayer } from "@/components/edit-player-sheet";
 import { GroupFilter } from "@/components/filters/group-filter";
 import { PageError, PageLayout } from "@/components/layout/page-layout";
+import { renderStatsFilters } from "@/components/layout/stats-view";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
@@ -23,14 +24,7 @@ export const Route = createFileRoute("/_root/players")({
 		const { data: user } = useQuery(trpc.auth.me.queryOptions());
 
 		return (
-			<PageLayout
-				title="Players"
-				headerRight={
-					<div className="flex gap-2 sm:justify-end">
-						<GroupFilter />
-					</div>
-				}
-			>
+			<PageLayout title="Players" headerRight={renderStatsFilters([<GroupFilter key="group" />])}>
 				<PlayersRoute isAdmin={user?.role === "admin"} />
 			</PageLayout>
 		);
