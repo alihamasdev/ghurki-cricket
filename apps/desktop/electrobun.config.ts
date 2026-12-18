@@ -1,5 +1,7 @@
 import type { ElectrobunConfig } from "electrobun";
 
+import { version } from "./package.json";
+
 const webBuildDir = "../web/dist/desktop";
 
 const chromiumFlags = {
@@ -10,8 +12,11 @@ export default {
 	app: {
 		name: "Ghurki Cricket",
 		identifier: "pk.alihamas.stats.desktop",
-		version: "0.0.1",
 		urlSchemes: ["ghurki-cricket"],
+		version,
+	},
+	release: {
+		baseUrl: "https://github.com/alihamasdev/ghurki-cricket/releases/latest/download",
 	},
 	runtime: {
 		exitOnLastWindowClosed: true,
@@ -29,16 +34,11 @@ export default {
 		},
 		watchIgnore: [`${webBuildDir}/**`],
 		mac: {
+			bundleMode: "expanded",
 			bundleCEF: true,
 			defaultRenderer: "cef",
 			chromiumFlags,
 			icons: "assets/AppIcon.icon",
-		},
-		linux: {
-			bundleCEF: true,
-			defaultRenderer: "cef",
-			chromiumFlags,
-			icon: "assets/icon.png",
 		},
 		win: {
 			bundleCEF: true,

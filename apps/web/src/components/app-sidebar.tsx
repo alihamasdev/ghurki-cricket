@@ -25,6 +25,7 @@ import {
 import { Link, type LinkOptions, useLocation, useSearch } from "@tanstack/react-router";
 import type { ZodType } from "zod";
 
+import { DesktopUpdateButton } from "@/components/desktop-update-button";
 import {
 	Sidebar,
 	SidebarContent,
@@ -124,21 +125,19 @@ export function AppSidebar() {
 					);
 				})}
 			</SidebarContent>
-			{showLegalFooter && (
-				<SidebarFooter className="overflow-hidden">
-					<nav
-						aria-label="Legal"
-						className="flex items-center gap-4 px-2 text-xs whitespace-nowrap text-muted-foreground transition-opacity duration-200 ease-linear group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:opacity-0"
-					>
+			<SidebarFooter className="overflow-hidden empty:hidden">
+				{showLegalFooter && (
+					<div className="flex items-center gap-4 px-2 text-xs whitespace-nowrap text-muted-foreground transition-opacity duration-200 ease-linear group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:opacity-0">
 						<Link to="/privacy-policy" className="truncate transition-colors hover:text-foreground" onClick={() => setOpenMobile(false)}>
 							Privacy Policy
 						</Link>
 						<Link to="/terms-of-service" className="truncate transition-colors hover:text-foreground" onClick={() => setOpenMobile(false)}>
 							Terms of Service
 						</Link>
-					</nav>
-				</SidebarFooter>
-			)}
+					</div>
+				)}
+				{__IS_DESKTOP__ === true && <DesktopUpdateButton />}
+			</SidebarFooter>
 		</Sidebar>
 	);
 }
