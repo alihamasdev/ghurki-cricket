@@ -29,6 +29,7 @@
     },
     "apps/desktop": {
       "name": "desktop",
+      "version": "0.1.0",
       "dependencies": {
         "zod": "catalog:",
       },
