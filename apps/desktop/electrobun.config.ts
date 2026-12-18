@@ -44,7 +44,7 @@ export default {
 			bundleCEF: true,
 			defaultRenderer: "cef",
 			chromiumFlags,
-			icon: "assets/icon.png",
+			icon: "assets/icon.ico",
 		},
 	},
 } satisfies ElectrobunConfig;
