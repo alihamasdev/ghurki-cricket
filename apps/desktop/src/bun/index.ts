@@ -22,6 +22,7 @@ import { enforceMinWindowSize, MIN_WINDOW_HEIGHT, MIN_WINDOW_WIDTH } from "./win
 
 const channel = await Updater.localInfo.channel();
 const isDev = channel === "dev";
+const isMacOS = process.platform === "darwin";
 const url = await getMainViewUrl(isDev);
 const { workArea } = Screen.getPrimaryDisplay();
 
@@ -29,8 +30,8 @@ const mainWindow = new BrowserWindow({
 	title: "Ghurki Cricket",
 	url,
 	preload: url.startsWith("views://") ? buildViewsPreload(isDev) : undefined,
-	titleBarStyle: "hiddenInset",
-	trafficLightOffset: { x: 8, y: 8 },
+	titleBarStyle: isMacOS ? "hiddenInset" : "default",
+	trafficLightOffset: isMacOS ? { x: 8, y: 8 } : undefined,
 	frame: {
 		x: workArea.x,
 		y: workArea.y,

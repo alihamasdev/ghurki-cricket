@@ -12,10 +12,10 @@ This guide covers how to test, version, and publish desktop releases (macOS and 
 
 1. Bump `"version"` in `apps/desktop/package.json` following SemVer (`MAJOR.MINOR.PATCH`, e.g. `0.1.0` → `0.1.1`):
    ```json
-    {
-      "name": "desktop",
-      "version": "0.1.1"
-    }
+   {
+   	"name": "desktop",
+   	"version": "0.1.0"
+   }
    ```
 2. Commit your changes and push to `main`:
    ```bash
@@ -89,14 +89,14 @@ Only executes when triggered by a `v*` tag push **or** when `publish_release` is
 
 The workflow is designed to **fail intentionally** in these situations to protect users and prevent broken OTA updates:
 
-| Condition | Where It Fails | Why It Exists |
-| :--- | :--- | :--- |
-| `"version"` in `apps/desktop/package.json` is not `MAJOR.MINOR.PATCH` (e.g. `1.0`, `v0.1.0`, empty) | `validate-version` | Ensures valid SemVer for Electrobun and Git tags. |
-| Pushed Git tag does not match `v<package.json version>` (e.g. pushed `v0.2.0` while `package.json` is still `0.1.0`) | `validate-version` | Prevents shipping binaries that report the wrong version internally. |
-| A GitHub Release for `v<version>` already exists *(publishing only)* | `validate-version` | Prevents overwriting an existing release and breaking checksums. |
-| New version is `<=` the latest published GitHub Release *(publishing only)* | `validate-version` | **Critical OTA protection:** Electrobun checks `/releases/latest/download/stable-...-update.json` by build hash; publishing an older version as `Latest` would downgrade installed users. |
-| Missing `VITE_SERVER_URL`, `VITE_SUPABASE_URL`, or `VITE_SUPABASE_KEY` in GitHub Actions Secrets/Variables | `build-desktop` | Prevents shipping a broken desktop build with missing API/Supabase config. |
-| Windows icon exceeds `256×256` (`PngTooLarge`) | `build-desktop` (Windows) | Windows `.ico` entries have a hard 256px max; always use `apps/desktop/assets/icon.ico`. |
+| Condition                                                                                                            | Where It Fails            | Why It Exists                                                                                                                                                                             |
+| :------------------------------------------------------------------------------------------------------------------- | :------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"version"` in `apps/desktop/package.json` is not `MAJOR.MINOR.PATCH` (e.g. `1.0`, `v0.1.0`, empty)                  | `validate-version`        | Ensures valid SemVer for Electrobun and Git tags.                                                                                                                                         |
+| Pushed Git tag does not match `v<package.json version>` (e.g. pushed `v0.2.0` while `package.json` is still `0.1.0`) | `validate-version`        | Prevents shipping binaries that report the wrong version internally.                                                                                                                      |
+| A GitHub Release for `v<version>` already exists _(publishing only)_                                                 | `validate-version`        | Prevents overwriting an existing release and breaking checksums.                                                                                                                          |
+| New version is `<=` the latest published GitHub Release _(publishing only)_                                          | `validate-version`        | **Critical OTA protection:** Electrobun checks `/releases/latest/download/stable-...-update.json` by build hash; publishing an older version as `Latest` would downgrade installed users. |
+| Missing `VITE_SERVER_URL`, `VITE_SUPABASE_URL`, or `VITE_SUPABASE_KEY` in GitHub Actions Secrets/Variables           | `build-desktop`           | Prevents shipping a broken desktop build with missing API/Supabase config.                                                                                                                |
+| Windows icon exceeds `256×256` (`PngTooLarge`)                                                                       | `build-desktop` (Windows) | Windows `.ico` entries have a hard 256px max; always use `apps/desktop/assets/icon.ico`.                                                                                                  |
 
 > [!NOTE]
 > On a dry-run (`publish_release` unchecked), the duplicate-release and strictly-greater-SemVer checks are skipped so you can test builds repeatedly without bumping `package.json`.
@@ -126,7 +126,7 @@ These are never downloaded manually by users. Installed desktop apps fetch them 
 
 ## Required GitHub & Turborepo Configuration
 
-1. **GitHub Actions Secrets** (*Settings → Secrets and variables → Actions*):
+1. **GitHub Actions Secrets** (_Settings → Secrets and variables → Actions_):
    - `VITE_SERVER_URL`
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_KEY`

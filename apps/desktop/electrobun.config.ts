@@ -6,6 +6,7 @@ const webBuildDir = "../web/dist/desktop";
 
 const chromiumFlags = {
 	"disable-features": "LocalNetworkAccessChecks",
+	"disable-gpu": false,
 };
 
 export default {
@@ -41,9 +42,8 @@ export default {
 			icons: "assets/AppIcon.icon",
 		},
 		win: {
-			bundleCEF: true,
-			defaultRenderer: "cef",
-			chromiumFlags,
+			bundleCEF: false,
+			defaultRenderer: "native",
 			icon: "assets/icon.ico",
 		},
 	},
