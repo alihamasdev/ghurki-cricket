@@ -1,15 +1,15 @@
 {
 	"skills": {
 		"prisma-cli": {
-			"commit": "8bc720f16102b3acce16e789c027f19b26492e87",
-			"computedHash": "4a318f2d0d8b5d2ab63919a7a3a4fd862a323be979fad8dbf27c6ecfb560654f",
+			"commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+			"computedHash": "410b5b91579a3a5c7588089c2ab6b0d92b85afe925cf0f3dff21ff527d815adf",
 			"skillPath": "prisma-cli/SKILL.md",
 			"source": "prisma/skills",
 			"sourceType": "github"
 		},
 		"prisma-client-api": {
-			"commit": "8bc720f16102b3acce16e789c027f19b26492e87",
-			"computedHash": "a4810158b4b436a69e782e6fab95a0ed5e5e0b2786c2ed00322051d29c4c2b64",
+			"commit": "76973cd0a86111a590b20fa3a2f7549b2eba0988",
+			"computedHash": "74f1588304b61af83b53ab51f6cf3b53b1661fdbdc5f38e7e2c6d0fc354c6e61",
 			"skillPath": "prisma-client-api/SKILL.md",
 			"source": "prisma/skills",
 			"sourceType": "github"
@@ -22,7 +22,8 @@
 			"sourceType": "github"
 		},
 		"turborepo": {
-			"computedHash": "",
+			"commit": "13884ffb39702981b569c44873c57dec0fdf863c",
+			"computedHash": "49bb6427015253ce5d93f15dfa6c9ade3f8528f0fbe54769b6da1e1458f058d4",
 			"skillPath": "skills/turborepo/SKILL.md",
 			"source": "vercel/turborepo",
 			"sourceType": "github"
