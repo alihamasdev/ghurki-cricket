@@ -15,7 +15,7 @@
 		"cheerio": "^1.2.0",
 		"svg-path-bbox": "^2.1.0",
 		"svgo": "^4.1.0",
-		"svgpath": "^2.7.2",
+		"svgpath": "^2.7.3",
 		"typescript": "catalog:"
 	}
 }
