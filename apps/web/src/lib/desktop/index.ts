@@ -58,23 +58,8 @@ const sendHostMessage = (message: ElectrobunHostMessage): boolean => {
 	return true;
 };
 
-export function isDesktopApp(platform?: "macos" | "windows"): boolean {
-	const win = getElectrobunWindow();
-
-	if (!win) {
-		return false;
-	}
-
-	if (!platform) {
-		return true;
-	}
-
-	switch (platform) {
-		case "macos":
-			return win.__electrobunPlatform === "macos";
-		case "windows":
-			return win.__electrobunPlatform === "windows";
-	}
+export function isDesktopApp(): boolean {
+	return getElectrobunWindow() !== null;
 }
 
 export function openExternalUrl(url: string): boolean {

@@ -23,6 +23,14 @@ const BACKGROUND_IMAGE = join(DESKTOP_DIR, "assets", "dmg-background.png");
 const VOLUME_NAME = "Ghurki Cricket";
 const APP_NAME = "Ghurki Cricket.app";
 
+const DMG_CREATE_RETRIES = 3;
+const DMG_RETRY_DELAY_MS = 2000;
+
+/** Blocks synchronously for `ms` milliseconds between retries. */
+const sleep = (ms: number): void => {
+	Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+};
+
 /** Executes a CLI command synchronously and throws a descriptive error if it fails. */
 const runCommand = (command: string, args: string[], label: string): void => {
 	const result = spawnSync(command, args, { encoding: "utf8" });
@@ -121,25 +129,41 @@ const findExpandedAppBundle = (): string | null => {
 		writeFileSync(dsStorePath, dsStoreBuffer);
 		chmodSync(dsStorePath, 0o444);
 
-		runCommand(
-			"hdiutil",
-			[
-				"create",
-				"-srcfolder",
-				stageDir,
-				"-volname",
-				VOLUME_NAME,
-				"-fs",
-				"HFS+",
-				"-format",
-				"UDZO",
-				"-imagekey",
-				"zlib-level=9",
-				"-ov",
-				finalDmgPath,
-			],
-			"Create compressed HFS+ DMG",
-		);
+		for (let attempt = 1; attempt <= DMG_CREATE_RETRIES; attempt++) {
+			rmSync(finalDmgPath, { force: true });
+
+			try {
+				runCommand(
+					"hdiutil",
+					[
+						"create",
+						"-srcfolder",
+						stageDir,
+						"-volname",
+						VOLUME_NAME,
+						"-fs",
+						"HFS+",
+						"-format",
+						"UDZO",
+						"-imagekey",
+						"zlib-level=9",
+						"-ov",
+						finalDmgPath,
+					],
+					"Create compressed HFS+ DMG",
+				);
+				break;
+			} catch (error) {
+				const isResourceBusy = error instanceof Error && error.message.includes("Resource busy");
+
+				if (!isResourceBusy || attempt === DMG_CREATE_RETRIES) {
+					throw error;
+				}
+
+				console.warn(`hdiutil reported Resource busy (attempt ${attempt}/${DMG_CREATE_RETRIES}); retrying...`);
+				sleep(DMG_RETRY_DELAY_MS);
+			}
+		}
 
 		renameSync(finalDmgPath, dmgPath);
 		console.log(`Customized macOS DMG layout (headless): ${dmgPath}`);

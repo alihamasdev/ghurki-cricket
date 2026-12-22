@@ -123,24 +123,14 @@ jobs:
           '
 
   build-desktop:
-    name: Build (${{ matrix.platform_label }})
+    name: Build (macos-arm64)
     needs: validate-version
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: macos-latest
-            platform_label: macos-arm64
-          - os: windows-latest
-            platform_label: windows-x64
-
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Select latest Xcode (macOS)
-        if: runner.os == 'macOS'
+      - name: Select latest Xcode
         shell: bash
         run: |
           LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)
@@ -176,12 +166,12 @@ jobs:
           VITE_SUPABASE_KEY: ${{ vars.VITE_SUPABASE_KEY || secrets.VITE_SUPABASE_KEY }}
         run: bunx turbo run build -F desktop
 
-      - name: Rename user-facing installer artifacts
+      - name: Rename macOS DMG installer
         shell: bash
         run: |
           bun -e '
             import { existsSync, readdirSync, renameSync } from "node:fs";
-            import { extname, join } from "node:path";
+            import { join } from "node:path";
 
             const dir = "apps/desktop/artifacts";
             if (!existsSync(dir)) process.exit(0);
@@ -189,16 +179,14 @@ jobs:
             for (const entry of readdirSync(dir)) {
               if (entry.endsWith(".dmg")) {
                 renameSync(join(dir, entry), join(dir, "ghurki-cricket-macos-arm64.dmg"));
-              } else if (entry.includes("Setup") && (entry.endsWith(".zip") || entry.endsWith(".exe"))) {
-                renameSync(join(dir, entry), join(dir, `ghurki-cricket-windows-x64${extname(entry)}`));
               }
             }
           '
 
-      - name: Upload platform artifacts
+      - name: Upload macOS artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: desktop-artifacts-${{ matrix.platform_label }}
+          name: desktop-artifacts-macos-arm64
           path: apps/desktop/artifacts/*
           if-no-files-found: error
 
@@ -208,12 +196,11 @@ jobs:
     if: github.ref_type == 'tag' || inputs.publish_release == true
     runs-on: ubuntu-latest
     steps:
-      - name: Download all platform artifacts
+      - name: Download macOS artifacts
         uses: actions/download-artifact@v8
         with:
-          pattern: desktop-artifacts-*
+          name: desktop-artifacts-macos-arm64
           path: release-assets
-          merge-multiple: true
 
       - name: List release assets
         run: ls -lh release-assets

@@ -17,7 +17,7 @@ const DEFAULT_DESKTOP_UPDATE_STATE: DesktopUpdateState = {
 	error: null,
 };
 
-export const isDesktopApp = (_platform?: "macos" | "windows") => false;
+export const isDesktopApp = () => false;
 
 export const openExternalUrl = (_url: string) => false;
 

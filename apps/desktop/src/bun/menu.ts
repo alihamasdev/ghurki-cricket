@@ -26,7 +26,7 @@ type SetupApplicationMenuOptions = {
  * to window, reload, and updater actions.
  */
 export function setupApplicationMenu({ mainWindow, url, onCheckForUpdates }: SetupApplicationMenuOptions): void {
-	const fullScreenAccelerator = process.platform === "darwin" ? "Control+Command+F" : "F11";
+	const fullScreenAccelerator = "Control+Command+F";
 
 	ApplicationMenu.setApplicationMenu([
 		{

@@ -6,7 +6,6 @@ const webBuildDir = "../web/dist/desktop";
 
 const chromiumFlags = {
 	"disable-features": "LocalNetworkAccessChecks",
-	"disable-gpu": false,
 };
 
 export default {
@@ -40,11 +39,6 @@ export default {
 			defaultRenderer: "cef",
 			chromiumFlags,
 			icons: "assets/AppIcon.icon",
-		},
-		win: {
-			bundleCEF: false,
-			defaultRenderer: "native",
-			icon: "assets/icon.ico",
 		},
 	},
 } satisfies ElectrobunConfig;
