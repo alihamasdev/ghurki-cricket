@@ -73,13 +73,13 @@
 
 @theme {
 	--radius-xs: 2px; /* 4px with squircle */
-	--radius-sm: 4px; /* 8px with squircle */
-	--radius-md: 6px; /* 12px with squircle */
-	--radius-lg: 8px; /* 16px with squircle */
-	--radius-xl: 10px; /* 20px with squircle */
-	--radius-2xl: 12px; /* 24px with squircle */
-	--radius-3xl: 16px; /* 32px with squircle */
-	--radius-4xl: 20px; /* 40px with squircle */
+	--radius-sm: 3px; /* 8px with squircle */
+	--radius-md: 5px; /* 12px with squircle */
+	--radius-lg: 6px; /* 16px with squircle */
+	--radius-xl: 8px; /* 20px with squircle */
+	--radius-2xl: 10px; /* 24px with squircle */
+	--radius-3xl: 14px; /* 32px with squircle */
+	--radius-4xl: 18px; /* 40px with squircle */
 }
 
 @layer base {

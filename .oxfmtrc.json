@@ -3,7 +3,7 @@
 	"ignorePatterns": [
 		"node_modules",
 		"**/dist/",
-		".agents/",
+		".agents/skills/",
 		".turbo/",
 		".vercel/",
 		"tools/",

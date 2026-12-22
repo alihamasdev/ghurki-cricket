@@ -4,10 +4,6 @@ import { version } from "./package.json";
 
 const webBuildDir = "../web/dist/desktop";
 
-const chromiumFlags = {
-	"disable-features": "LocalNetworkAccessChecks",
-};
-
 export default {
 	app: {
 		name: "Ghurki Cricket",
@@ -17,6 +13,7 @@ export default {
 	},
 	release: {
 		baseUrl: "https://github.com/alihamasdev/ghurki-cricket/releases/latest/download",
+		generatePatch: Boolean(process.env.CI),
 	},
 	runtime: {
 		exitOnLastWindowClosed: true,
@@ -35,9 +32,8 @@ export default {
 		watchIgnore: [`${webBuildDir}/**`],
 		mac: {
 			bundleMode: "expanded",
-			bundleCEF: true,
-			defaultRenderer: "cef",
-			chromiumFlags,
+			bundleCEF: false,
+			defaultRenderer: "native",
 			icons: "assets/AppIcon.icon",
 		},
 	},

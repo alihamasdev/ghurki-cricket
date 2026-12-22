@@ -3,7 +3,7 @@
  *
  * In Electrobun, a desktop app has two sides:
  * 1. The "main process" (this folder) — runs natively on the OS with access to windows, native menus, system screens, deep links, and the auto-updater.
- * 2. The "webview" (`apps/web`) — renders the React UI inside Chromium (CEF).
+ * 2. The "webview" (`apps/web`) — renders the React UI inside macOS's native WKWebView.
  *
  * This entrypoint wires everything together: it resolves whether to load the local Vite
  * dev server or the packaged `views://` bundle, opens the main application window, and

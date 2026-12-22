@@ -13,7 +13,6 @@ local.db-*
 .vscode/
 /scripts/
 /tools/
-/supabase/
 apps/desktop/artifacts/
 apps/desktop/build/
 apps/desktop/.hutch/
