@@ -1,4 +1,4 @@
-import { type AppRouter } from "@ghurki-cricket/api/router";
+import type { AppRouter } from "@ghurki-cricket/api/router";
 import { env } from "@ghurki-cricket/env/native";
 import { QueryClient } from "@tanstack/react-query";
 import { createTRPCClient, httpBatchLink, routerType } from "@trpc/client";

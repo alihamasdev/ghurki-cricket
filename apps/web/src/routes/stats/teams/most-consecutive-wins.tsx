@@ -1,7 +1,7 @@
-import { type TeamConsecutiveWinsStat } from "@ghurki-cricket/api/types";
+import type { TeamConsecutiveWinsStat } from "@ghurki-cricket/api/types";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { type ColumnDef } from "@/components/data-table";
+import type { ColumnDef } from "@/components/data-table";
 import { StatsView } from "@/components/layout/stats-view";
 import { seo } from "@/lib/seo";
 import { trpc } from "@/utils/trpc";

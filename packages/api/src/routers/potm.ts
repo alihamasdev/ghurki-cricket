@@ -4,7 +4,7 @@ import { publicProcedure, router } from "../index";
 import { getDate, getGroup } from "../lib/helpers";
 import { groupSchema, statSchema } from "../lib/schemas";
 import { buildRaceTimeline } from "../lib/timeline";
-import { type POTMStats, type TimelineData } from "../lib/types";
+import type { POTMStats, TimelineData } from "../lib/types";
 
 export const potmRouter = router({
 	/**

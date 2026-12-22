@@ -18,9 +18,10 @@
 		"correctness": "warn"
 	},
 	"rules": {
-		"promise/no-callback-in-promise": "off",
+		"typescript/no-import-type-side-effects": ["warn"],
+		"typescript/consistent-type-definitions": ["warn", "type"],
 		"typescript/consistent-type-imports": ["warn", { "prefer": "type-imports", "fixStyle": "inline-type-imports" }],
-		"oxc/no-accumulating-spread": "error",
+		"import/consistent-type-specifier-style": ["warn", "prefer-top-level-if-only-type-imports"],
 		"unicorn/filename-case": ["error", { "case": "kebabCase" }],
 		"shadcn/no-restyle": ["error", { "allow": ["layout"] }],
 		"shadcn/no-arbitrary-values": "error",

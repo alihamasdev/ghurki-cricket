@@ -1,8 +1,8 @@
 import { overSchema } from "@ghurki-cricket/api/schema";
-import { type TeamStats } from "@ghurki-cricket/api/types";
+import type { TeamStats } from "@ghurki-cricket/api/types";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { type ColumnDef } from "@/components/data-table";
+import type { ColumnDef } from "@/components/data-table";
 import { OversFilter } from "@/components/filters/overs-filter";
 import { StatsView } from "@/components/layout/stats-view";
 import { seo } from "@/lib/seo";

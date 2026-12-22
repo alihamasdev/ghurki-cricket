@@ -1,5 +1,5 @@
 import FontAwesome from "@expo/vector-icons/FontAwesome";
-import { type ColorValue } from "react-native";
+import type { ColorValue } from "react-native";
 
 type FontAwesomeProps = React.ComponentProps<typeof FontAwesome>;
 

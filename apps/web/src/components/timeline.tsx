@@ -1,4 +1,4 @@
-import { type TimelineData } from "@ghurki-cricket/api/types";
+import type { TimelineData } from "@ghurki-cricket/api/types";
 import { AlertIcon } from "@ghurki-cricket/icons-react";
 import { type ErrorFallback, Player } from "@remotion/player";
 import { cn } from "cn";

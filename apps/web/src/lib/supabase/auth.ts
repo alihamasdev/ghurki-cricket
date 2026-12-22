@@ -1,4 +1,4 @@
-import { type OAuthProvider } from "@ghurki-cricket/api/types";
+import type { OAuthProvider } from "@ghurki-cricket/api/types";
 import { z } from "zod";
 
 import { DESKTOP_AUTH_CALLBACK_EVENT, DESKTOP_AUTH_REDIRECT_URL, isDesktopApp, openExternalUrl } from "@/lib/desktop";

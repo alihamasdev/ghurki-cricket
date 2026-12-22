@@ -1,4 +1,4 @@
-import { type QueryClient } from "@tanstack/react-query";
+import type { QueryClient } from "@tanstack/react-query";
 import { HeadContent, Outlet, createRootRouteWithContext, useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
 
@@ -10,7 +10,7 @@ import { seo } from "@/lib/seo";
 
 import "../index.css";
 import { onAuthStateChange } from "@/lib/supabase/auth";
-import { type trpc } from "@/utils/trpc";
+import type { trpc } from "@/utils/trpc";
 
 type RouterContext = {
 	trpc: typeof trpc;

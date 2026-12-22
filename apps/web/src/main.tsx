@@ -23,6 +23,8 @@ const router = createRouter({
 });
 
 declare module "@tanstack/react-router" {
+	// SAFETY: TypeScript module augmentation requires `interface` for declaration merging with `@tanstack/react-router`'s `Register`.
+	// oxlint-disable-next-line typescript/consistent-type-definitions
 	interface Register {
 		router: typeof router;
 	}

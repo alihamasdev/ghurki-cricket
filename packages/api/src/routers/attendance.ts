@@ -3,7 +3,7 @@ import { db } from "@ghurki-cricket/db";
 import { publicProcedure, router } from "../index";
 import { getStatWhere } from "../lib/helpers";
 import { type DateSchema, statSchema } from "../lib/schemas";
-import { type AttendanceStats } from "../lib/types";
+import type { AttendanceStats } from "../lib/types";
 
 const getDateFilter = ({ date, rivalry, starts, ends }: DateSchema) => {
 	if (rivalry) return { rivalryId: rivalry };

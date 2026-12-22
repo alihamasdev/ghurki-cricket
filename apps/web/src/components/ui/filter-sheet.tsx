@@ -1,4 +1,4 @@
-import { type Dialog as SheetPrimitive } from "@base-ui/react/dialog";
+import type { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
 import { createContext, useCallback, useContext, useState } from "react";
 
 import { Button } from "@/components/ui/button";

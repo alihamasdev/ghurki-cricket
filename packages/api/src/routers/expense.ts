@@ -2,7 +2,7 @@ import { db } from "@ghurki-cricket/db";
 
 import { publicProcedure, router } from "../index";
 import { expenseSchema } from "../lib/schemas";
-import { type ExpenseData } from "../lib/types";
+import type { ExpenseData } from "../lib/types";
 
 export const expenseRouter = router({
 	/**

@@ -1,9 +1,9 @@
 import { groupSchema } from "@ghurki-cricket/api/schema";
-import { type POTMStats } from "@ghurki-cricket/api/types";
+import type { POTMStats } from "@ghurki-cricket/api/types";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PlayerCell } from "@/components/avatar";
-import { type ColumnDef } from "@/components/data-table";
+import type { ColumnDef } from "@/components/data-table";
 import { GroupFilter } from "@/components/filters/group-filter";
 import { StatsView } from "@/components/layout/stats-view";
 import { seo } from "@/lib/seo";

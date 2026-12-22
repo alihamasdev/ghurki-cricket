@@ -1,5 +1,5 @@
 import { expenseSchema } from "@ghurki-cricket/api/schema";
-import { type ExpenseStats, type ExpenseSummary } from "@ghurki-cricket/api/types";
+import type { ExpenseStats, ExpenseSummary } from "@ghurki-cricket/api/types";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 

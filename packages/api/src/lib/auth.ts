@@ -2,7 +2,7 @@ import { env } from "@ghurki-cricket/env/server";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 
-import { type AuthUser, type UserRole } from "./types";
+import type { AuthUser, UserRole } from "./types";
 
 const supabase = createClient(env.SUPABASE_URL, env.SUPABASE_KEY, {
 	auth: {

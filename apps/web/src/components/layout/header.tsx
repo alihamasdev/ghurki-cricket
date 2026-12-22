@@ -1,4 +1,4 @@
-import { type AuthUser } from "@ghurki-cricket/api/types";
+import type { AuthUser } from "@ghurki-cricket/api/types";
 import { GithubIcon, LogoutIcon, SearchIcon, UserIcon } from "@ghurki-cricket/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";

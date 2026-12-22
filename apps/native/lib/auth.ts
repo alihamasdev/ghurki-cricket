@@ -1,4 +1,4 @@
-import { type OAuthProvider } from "@ghurki-cricket/api/types";
+import type { OAuthProvider } from "@ghurki-cricket/api/types";
 import { env } from "@ghurki-cricket/env/native";
 import { createClient, type SupportedStorage } from "@supabase/supabase-js";
 

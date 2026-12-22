@@ -1,10 +1,10 @@
 import { statSchema } from "@ghurki-cricket/api/schema";
-import { type BowlingStats } from "@ghurki-cricket/api/types";
+import type { BowlingStats } from "@ghurki-cricket/api/types";
 import { ballsToOvers } from "@ghurki-cricket/api/utils";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PlayerCell } from "@/components/avatar";
-import { type ColumnDef } from "@/components/data-table";
+import type { ColumnDef } from "@/components/data-table";
 import { DateFilter } from "@/components/filters/date-filter";
 import { GroupFilter } from "@/components/filters/group-filter";
 import { StatsView } from "@/components/layout/stats-view";

@@ -1,8 +1,8 @@
 import { teamRunsSchema } from "@ghurki-cricket/api/schema";
-import { type TeamInningStat } from "@ghurki-cricket/api/types";
+import type { TeamInningStat } from "@ghurki-cricket/api/types";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { type ColumnDef } from "@/components/data-table";
+import type { ColumnDef } from "@/components/data-table";
 import { EachTeamFilter } from "@/components/filters/each-team-filter";
 import { OversFilter } from "@/components/filters/overs-filter";
 import { StatsView } from "@/components/layout/stats-view";

@@ -1,4 +1,4 @@
-import { type CreateExpressContextOptions } from "@trpc/server/adapters/express";
+import type { CreateExpressContextOptions } from "@trpc/server/adapters/express";
 
 import { extractBearerToken, verifyAccessToken } from "./lib/auth";
 
